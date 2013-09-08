@@ -1,4 +1,6 @@
-Welcome to the HPCInfo wiki!  I suppose need to move most of the content to http://jeffhammond.github.io/HPCInfo/
+Welcome to the HPCInfo wiki!  
+
+I suppose need to move most of the content to http://jeffhammond.github.io/HPCInfo/
 
 = Programmer Resources =
 
