@@ -1,0 +1,103 @@
+= Language Standard =
+
+See the [http://code.google.com/p/upc-specification/ UPC specification repo on Google Code].
+
+= Implementations =
+
+* Cray has a high-quality UPC implementation in their compiler toolchain.  Obviously, you need to own a Cray supercomputer to have the Cray UPC compiler.  The Cray UPC compiler targets [[DMAPP]] as the low-level runtime system.
+
+* [http://upc.lbl.gov/ Berkeley UPC] is based upon source-to-source translation of UPC to C with UPCR (UPC Runtime) calls.  Berkeley UPCR uses [http://gasnet.cs.berkeley.edu/ GASNet], which is a high-quality PGAS and active-message runtime library that runs on almost every machine known to me.
+
+* [http://www.gccupc.org/ GCC UPC], or GUPC, is a high-quality UPC compiler that uses the Berkeley UPCR or their own shared-memory runtime.
+
+* Other vendors support UPC, including IBM and HP, but I have no experience with those.
+
+= Documentation =
+
+[http://upc.lbl.gov/docs/ Berkeley UPC documentation]
+
+[http://upc.gwu.edu/ GWU UPC page]
+
+= Sample Programs =
+
+I'm learning to write UPC right now.  Here are so toy programs.  At some point, I'll write the [[TCE]] template in UPC.
+
+== Makefile ==
+
+If you have a [[Cray]] XE6 and do <tt>module swap PrgEnv-pgi PrgEnv-cray</tt>, you can use this Makefile.  
+
+See [http://www.nersc.gov/users/computational-systems/hopper/programming/PGAS/ NERSC's PGAS page] for details about running on Hopper.
+
+<pre>
+UPC=cc -h upc
+UPCFLAGS=-g -O2
+LD=$(UPC)
+LDFLAGS=$(UPCFLAGS)
+LIBS=-lhugetlbfs
+
+all: hello.x shared.x
+
+%.x: %.o
+	$(LD) $(LDFLAGS) $< $(LIBS) -o $@
+
+%.o: %.upc
+	$(UPC) $(UPCFLAGS) -c $< -o $@
+
+clean:
+	-rm -f *.o
+
+realclean: clean
+	-rm -f *.x
+
+distclean: realclean
+
+</pre>
+
+== Hello World ==
+
+Everyone's first program...
+
+<pre>
+#include <stdio.h>
+#include <stdlib.h>
+#include <upc.h>
+
+int main(int argc, char* argv[])
+{
+    printf("Hello world: I am thread %d.\n", MYTHREAD);
+    upc_barrier;
+    return 0;
+}
+</pre>
+
+== Basic Shared Memory ==
+
+See how distributed shared-memory works.
+
+<pre>#include <stdio.h>
+#include <stdlib.h>
+#include <upc.h>
+
+int main(int argc, char* argv[])
+{
+    static shared array[THREADS];
+    array[MYTHREAD] = MYTHREAD;
+
+    upc_barrier;
+
+    if (THREADS<100)
+    {
+        int i;
+        for (i=0;i<THREADS;i++)
+            printf("%d: array[%d] = %d is owned by thread %ld \n", 
+                   MYTHREAD, i, array[i], (long) upc_threadof(&array[i]) );
+    }
+    else if (MYTHREAD==0)
+    {
+        printf("I'm not printing %ld lines to stdout. \n", 
+               (long)THREADS*THREADS);
+    }
+
+    return 0;
+}
+</pre>
