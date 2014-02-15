@@ -84,7 +84,7 @@ Parallelism is easier to find than most people think.  While [[Data Parallelism]
 
 [[Shared memory]] (between processes) of the POSIX variety is not widely used by application programmers but is widely used in system software.
 
-While [[Charm++]] is not widely used in the way that MPI is, NAMD is arguably the most widely used code in all of open science, hence one can argue that Charm++ is used by the tens of thousands of people running NAMD.
+While Charm++ is not widely used in the way that MPI is, NAMD is arguably the most widely used code in all of open science, hence one can argue that Charm++ is used by the tens of thousands of people running NAMD.
 
 == PGAS models ==
 
@@ -97,10 +97,6 @@ See [[PGAS]] for an overview.  Note that I conflate PGAS with one-sided despite 
 [[Implementing a Symmetric Heap]] is related to implementing PGAS models efficiently.
 
 [[MPI3-RMA]] provides all of the communication features required by ''most'' PGAS models.
-
-== HPCS languages ==
-
-A few years ago, [http://www.darpa.mil/ DARPA] decided that rewriting all their code from scratch was productive and asked vendors to invent new programming languages.  [[Chapel]] and [[X10]] were the result.  Another HPCS language, Fortress, [https://blogs.oracle.com/projectfortress/entry/fortress_wrapping_up is now defunct].
 
 == Threading models ==
 
