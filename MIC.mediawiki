@@ -1,0 +1,35 @@
+= Documentation =
+
+== Official ==
+
+* https://www-ssl.intel.com/content/www/us/en/architecture-and-technology/many-integrated-core/intel-many-integrated-core-architecture.html
+* http://software.intel.com/en-us/articles/programming-and-compiling-for-intel-many-integrated-core-architecture
+* http://software.intel.com/en-us/forums/topic/278102
+* http://software.intel.com/en-us/blogs/2013/12/20/quick-start-guides-published-for-the-intel-xeon-phi-coprocessor-expert-user
+
+== Argonne ==
+
+* https://collab.mcs.anl.gov/display/MIC/Intel+MIC
+* https://repo.anl-external.org/repos/mic-hack/
+
+= Programming Models =
+
+I'll put something here some time in early 2013.
+
+= Application Porting =
+
+I'll put something here some time in early 2013.
+
+== NWChem ==
+
+=== Native ===
+
+Robert Harrison did a functional port of NWChem on MIC in 2012.
+
+=== Offload ===
+
+Jeff and Karol are working on the TCE (T) code right now.
+
+= Performance =
+
+This will be empty until the NDA expires.
