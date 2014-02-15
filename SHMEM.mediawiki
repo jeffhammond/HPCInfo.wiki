@@ -1,0 +1,213 @@
+= Implementation = 
+
+I wrote OpenSHMEM over MPI-3 ([https://github.com/jeffhammond/oshmpi OSHMPI]) to produce an ultra-portable implementation of SHMEM for distributed-memory systems.  It runs anywhere that has Linux and MPI-3 (MPICH, MVAPICH and CrayMPI all support this now).
+
+= Compatibility =
+
+On Cray XE6, [http://openshmem.org/ OpenSHMEM] 1.0 is not yet supported.  The Cray SHMEM semantics are a bit different, and frankly better than OpenSHMEM 1.0.
+
+This header fixes the compatibility issues by implementing Cray SHMEM calls in terms of OpenSHMEM ones, should one use this code on a non-Cray system that has OpenSHMEM.
+
+<pre>
+#include <stdio.h>
+#include <stdlib.h>
+#include <mpp/shmem.h>
+
+#ifdef OPENSHMEM
+void shmem_init(void)
+{
+    start_pes(0);
+    return;
+}
+
+void shmem_finalize(void)
+{
+    return;
+}
+
+int num_pes(void)
+{
+    return _num_pes();
+}
+
+int my_pe(void)
+{
+    return _my_pe();
+}
+#endif
+</pre>
+
+= Examples =
+
+== Hello World ==
+
+Everyone's first program...
+
+<pre>
+#include "myshmem.h"
+
+int main(int argc, char* argv[])
+{
+    shmem_init();
+    printf("Hello world: I am PE %d of %d.\n", my_pe(), num_pes());
+    shmem_barrier_all();
+    shmem_finalize();
+    return 0;
+}
+</pre>
+
+== Symmetric Heap ==
+
+There's some disagreement about whether or not ''symmetric heap'' requires symmetric addresses.  I assert that it does but at least one of the people at Cray who implements SHMEM does not.  Therefore, I must program defensively.  I add the following code to my <tt>myshmem.h</tt>, which contains the previously discussed code to reconcile OpenSHMEM with Cray SHMEM.
+
+<pre>
+#define CHECK_SHEAP_IS_SYMMETRIC
+
+static long sheap_base;
+
+static int sheap_is_symmetric(long base)
+{
+    int errors = 0;
+#ifdef CHECK_SHEAP_IS_SYMMETRIC
+    int mype = my_pe();
+    int npes = num_pes();
+
+    sheap_base = base;
+
+    /* this is an inefficient N^2 implementation of what should be a reduction */
+    int i;
+    for (i=0; i<npes; i++)
+    {
+        long remote_sheap_base;
+        shmem_long_get(&remote_sheap_base, &sheap_base, (size_t)1, i);
+        if (sheap_base != remote_sheap_base)
+        {
+            printf("PE %d: the symmetric heap is not actually symmetric: my base = %p, PE %d base = %p \n",
+                   mype, sheap_base, i, remote_sheap_base);
+            errors++;
+        }
+    }
+    shmem_barrier_all();
+
+    if (errors==0)
+            printf("PE %d: the symmetric heap is symmetric: my base = %p \n",
+                   mype, sheap_base);
+#endif
+    return errors; /* returns 0 on success */
+}
+</pre>
+
+== Get ==
+<pre>
+#include "myshmem.h"
+
+int main(int argc, char* argv[])
+{
+    shmem_init();
+    int mype = my_pe();
+    int npes = num_pes();
+
+    int i;
+    int n = ( argc>1 ? atoi(argv[1]) : 5);
+    int * sheap = shmalloc(n*sizeof(int));
+    if (sheap==NULL) exit(1);
+    for (i=0; i<n; i++)
+        sheap[i] = mype;
+    /* apparently Cray SHMEM doesn't call a barrier in shmalloc */
+    shmem_barrier_all();
+
+    int symm = sheap_is_symmetric((long)sheap);
+    if (symm>0); /* do something else */
+
+    int * local = malloc(n*sizeof(int));
+    for (i=0; i<n; i++)
+        local[i] = -mype;
+    shmem_barrier_all();
+
+    int target = (mype+1)%npes;
+    shmem_int_get(local, sheap, (size_t)n, target);
+    for (i=0; i<n; i++)
+        if (local[i] != target)
+            printf("PE %d, element %d: correct = %d, got %d \n", mype, i, target, local[i]);
+    
+
+    free(local);
+
+    /* it is possible that Cray SHMEM doesn't call a barrier in shfree */
+    shmem_barrier_all();
+    shfree(sheap);
+    
+    printf("PE %d is done \n", mype);
+
+    shmem_finalize();
+    return 0;
+}
+</pre>
+
+== Put ==
+<pre>
+#include "myshmem.h"
+
+int main(int argc, char* argv[])
+{
+    shmem_init();
+    int mype = my_pe();
+    int npes = num_pes();
+
+    int i;
+    int n = ( argc>1 ? atoi(argv[1]) : 5);
+    int * sheap = shmalloc(n*sizeof(int));
+    if (sheap==NULL) exit(1);
+    for (i=0; i<n; i++)
+        sheap[i] = -mype;
+    /* apparently Cray SHMEM doesn't call a barrier in shmalloc */
+    shmem_barrier_all();
+
+    int symm = sheap_is_symmetric((long)sheap);
+    if (symm>0); /* do something else */
+
+    int * local = malloc(n*sizeof(int));
+    for (i=0; i<n; i++)
+        local[i] = mype;
+    shmem_barrier_all();
+
+    int target = (mype+1)%npes;
+    shmem_int_put(sheap, local, (size_t)n, target);
+    shmem_barrier_all();
+    target = (mype>0 ? mype-1 : npes-1);
+    for (i=0; i<n; i++)
+        if (sheap[i] != target)
+            printf("PE %d, element %d: correct = %d, got %d \n", mype, i, target, sheap[i]);
+
+    free(local);
+    /* it is possible that Cray SHMEM doesn't call a barrier in shfree */
+    shmem_barrier_all();
+    shfree(sheap);
+    
+    printf("PE %d is done \n", mype);
+
+    shmem_finalize();
+    return 0;
+}
+</pre>
+
+= Benchmarks = 
+
+== OSU ==
+
+* http://mvapich.cse.ohio-state.edu/benchmarks/ (scroll down or search for SHMEM)
+
+== GUPS ==
+
+* https://svn.mcs.anl.gov/repos/performance/benchmarks/randomaccess/hpcc/shmem
+
+== UTS ==
+
+* http://hpcrl.cse.ohio-state.edu/wiki/index.php/UTS
+* http://sourceforge.net/p/uts-benchmark/wiki/Home/
+* https://github.com/perarnau/uts
+* http://www.csm.ornl.gov/essc/c/uts-preview-ornl/
+
+= Relationship to MPI-3 RMA =
+
+See [[MPI3-RMA#SHMEM]]
