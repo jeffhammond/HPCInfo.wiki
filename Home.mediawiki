@@ -116,11 +116,11 @@ Intel Thread Building Blocks, or [[TBB]], provides dynamic and static parallelis
 
 == Machine-specific models ==
 
-[[DCMF]] is for [[Blue Gene/P]]
+[[DCMF]] was for [[Blue Gene/P]]
 
 [[PAMI]] is for [[Blue Gene/Q]] and IBM PERCS.
 
-[[DMAPP]] is for [[Cray XE6]] and related systems.
+[[DMAPP]] is for [[Cray]] systems.
 
 [[CUDA]] is the best way to get performance out of an NVIDIA GPU.  Do not let anyone tell you otherwise.
 
