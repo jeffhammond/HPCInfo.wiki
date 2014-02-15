@@ -1,5 +1,3 @@
-[[Image:ruler.jpg|right|thumb|This is Jeff.]]
-
 == About Me ==
 
 Jeff Hammond
@@ -13,10 +11,6 @@ Argonne National Laboratory
 jhammond@alcf.anl.gov / 630-252-5381 (desk)
 
 Please read [http://daniel.haxx.se/blog/2013/10/08/dont-email-me/ this] before emailing me unsolicited questions about community software projects.
-
-=== Curriculum Vitae ===
-
-[[Media:CV.pdf | Unabridged Curriculum Vitae]]
 
 === Online Profiles ===
 
