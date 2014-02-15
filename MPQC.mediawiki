@@ -242,6 +242,6 @@ mpqc: (
 
 '''April 7th, 2010:''' MPQC has been run on as many as 40K nodes of Intrepid for MP2 calculations.  Scaling from 512 to 16K nodes was near-perfect.  We are currently working to improve the scaling of the SCF code at 32K and beyond.
 
-[[Image:new_rubene_timings.jpg|400px]]
+https://wiki.alcf.anl.gov/parts/index.php/File:New_rubene_timings.jpg
 
 == Blue Gene/Q ==
