@@ -1,0 +1,86 @@
+= Overview =
+
+Preprocessor macros allow a user to write portable code in the face of non-portable features by enabling platform-specific code only when it is supported.
+
+= External Resources =
+
+See [http://sourceforge.net/p/predef/wiki/Home/ Pre-defined C/C++ Compiler Macros] for an incredibly thorough list of preprocessor macros for various compilers, systems, etc.
+
+= Manual Extraction =
+
+With GCC, you can get the predefined macros using <tt>gcc -dM -E - < /dev/null</tt>.
+
+= Programming Models =
+
+== MPI ==
+
+<table border="1" cellpadding="5" cellspacing="0">
+<tr><th>Macro</th><th>Meaning</th></tr>
+<tr><td>MPI_VERSION</td><td>The major version number of the MPI implementation.  Defined to be 3 for MPI 3.0, for example.</td></tr>
+<tr><td>MPI_SUBVERSION</td><td>The minor version number of the MPI implementation.  Defined to be 0 for MPI 3.0, for example.</td></tr>
+</table>
+
+== OpenMP ==
+
+OpenMP requires the definition of <tt>_OPENMP</tt> when a compiler supporting its use is employed.
+
+== UPC ==
+
+UPC is not related to the architecture per se, but it is related in some cases.
+
+From [http://docs.cray.com/cgi-bin/craydoc.cgi?mode=View;id=S-2179-80;idx=books_search;this_sort=release_date%20desc;q=preprocessor%20macros;type=books;title=Cray%20C%20and%20C%2b%2b%20Reference%20Manual Cray's UPC documentation] (i.e. reliable):
+<table border="1" cellpadding="5" cellspacing="0">
+<tr><th>Macro</th><th>Meaning</th></tr>
+<tr><td>__UPC__</td><td>Indicates a conforming UPC implementation.</td></tr>
+<tr><td>__UPC_DYNAMIC_THREADS__</td><td>The integer constant 1 in the dynamic THREADS translation environment.</td></tr>
+<tr><td>__UPC_STATIC_THREADS__</td><td>The integer constant 1 in the static THREADS translation environment.</td></tr>
+</table>
+
+= Supercomputers =
+
+== Cray ==
+
+Manually extracted from Cray compilers (i.e. verified):
+<table border="1" cellpadding="5" cellspacing="0">
+<tr><th>Macro</th><th>Meaning</th></tr>
+<tr><td>__CRAYXT</td><td>Defined on the Cray XT architecture.</td></tr>
+<tr><td>__CRAYXE</td><td>Defined on the Cray XE architecture.</td></tr>
+<tr><td>__CRAYXT_COMPUTE_LINUX_TARGET</td><td>Defined when Cray is using Linux, as opposed to Catamount.</td></tr>
+</table>
+
+From [http://docs.cray.com/books/S-2179-52/html-S-2179-52/zfixeddt715h8f.html Cray documentation] (i.e. reputable):
+<table border="1" cellpadding="5" cellspacing="0">
+<tr><th>Macro</th><th>Meaning</th></tr>
+<tr><td>__sv</td><td>Defined as 1 on all Cray X1 systems.</td></tr>
+<tr><td>__sv2</td><td>Defined as 1 and indicates that the current system is a Cray X1 system.</td></tr>
+<tr><td>_CRAY</td><td>Defined as 1 on UNICOS/mp systems.</td></tr>
+<tr><td>_CRAYIEEE</td><td>Defined as 1 if the targeted CPU type uses IEEE floating-point format.</td></tr>
+<tr><td>_CRAYSV2</td><td>Defined as 1 and indicates that the current system is a Cray SV2 system.</td></tr>
+<tr><td>__crayx1</td><td>Defined as 1 and indicates that the current system is a Cray X1 system.</td></tr>
+<tr><td>cray</td><td>Defined as 1 on UNICOS/mp. This macro is not defined instrict-conformance mode.</td></tr>
+<tr><td>CRAY</td><td>Defined as 1 on UNICOS/mp systems. This macro is not defined in strict-conformance mode.</td></tr>
+</table>
+
+From [http://lists.eecs.utk.edu/pipermail/perfapi-devel/attachments/20090908/52348040/papi_c_pcl-0001.pl PAPI source code] (i.e. unverified):
+<table border="1" cellpadding="5" cellspacing="0">
+<tr><th>Macro</th><th>Meaning</th></tr>
+<tr><td>__crayxt</td><td>Defined on the Cray XT architecture.</td></tr>
+<tr><td>__crayx2</td><td>Defined on the Cray X2 architecture.</td></tr>
+</table>
+
+== Blue Gene ==
+
+From [http://publib.boulder.ibm.com/infocenter/compbgpl/v9v111/index.jsp?topic=/com.ibm.bg9111.doc/bgusing/bg_platform_related.htm IBM Blue Gene/P compiler documentation] and [http://pic.dhe.ibm.com/infocenter/compbg/v121v141/index.jsp?topic=%2Fcom.ibm.xlcpp121.bg.doc%2Fcompiler_ref%2Fmacros_platform.html IBM Blue Gene/Q compiler documentation] (i.e. reliable):
+<table border="1" cellpadding="5" cellspacing="0">
+<tr><th>Macro</th><th>Meaning</th></tr>
+<tr><td>__bg__</td><td>Indicates that this is a Blue Gene platform.</td></tr>
+<tr><td>__blrts, __blrts__ </td><td>Indicates that the target architecture is Blue Gene/L.</td></tr>
+<tr><td>__bgp__</td><td>Indicates that the architecture is Blue Gene/P.</td></tr>
+<tr><td>__bgq__</td><td>Indicates that the architecture is Blue Gene/Q .</td></tr>
+<tr><td>__THW_BLUEGENE, __THW_BLUEGENE__</td><td>Indicates that this is a Blue Gene platform.</td></tr>
+<tr><td>__TOS_BLRTS__</td><td> Indicates that the target architecture is Blue Gene/L.</td></tr>
+<tr><td>__TOS_BGP__</td><td> Indicates that the target architecture is Blue Gene/P.</td></tr>
+<tr><td>__TOS_BGQ__</td><td> Indicates that the target architecture is Blue Gene/Q.</td></tr>
+<tr><td>__VECTOR4DOUBLE__</td><td>Indicates the support of vector data types on Blue Gene/Q.</td></tr>
+</table>
+The <tt>__bg__</tt>, <tt>__bgp__</tt>, and <tt>__bgq__</tt> have been verified on both Blue Gene/P and Blue Gene/Q systems and are the recommended one in this authors opinion.
