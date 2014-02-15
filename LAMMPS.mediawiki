@@ -167,7 +167,3 @@ done
 <tr><td>16</td><td>43.00</td><td>38.55</td><td>40.73</td></tr>
 <tr><td>32</td><td>71.93</td><td>56.73</td><td>73.08</td></tr>
 </table>
-
-= Blue Gene/P =
-
-[[File:Makefile.bgp]] is how you can build on Blue Gene/P (specifically, Intrepid), assuming such machines are still online.
