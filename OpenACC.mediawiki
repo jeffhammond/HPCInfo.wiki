@@ -4,7 +4,7 @@ See the [http://www.openacc-standard.org/ OpenACC home page] for the latest spec
 
 === OpenACC 2+ ===
 
-[[OpenACC Atomics Notes]]
+[[Atomics in Different Programming Models]]
 
 == Implementations ==
 
