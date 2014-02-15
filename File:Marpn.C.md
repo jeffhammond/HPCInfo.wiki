@@ -1,5 +1,4 @@
 ```
-
 #include <mpi.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -3209,5 +3208,4 @@ _EXTERN_C_ int MPI_Type_create_hvector(int arg_0, int arg_1, MPI_Aint arg_2, MPI
    _wrap_py_return_val = PMPI_Type_create_hvector(arg_0, arg_1, arg_2, arg_3, arg_4);
 }    return _wrap_py_return_val;
 }
-
 ```
