@@ -1,9 +1,3 @@
-= Cross Compiling =
-
-On [[Blue Gene/P]], use <tt>--host=powerpc-bgp-linux</tt> to inform <tt>configure</tt> that you're trying to cross-compile for the compute nodes.
-
-On [[Blue Gene/Q]], use <tt>--host=powerpc64-bgq-linux</tt> to inform <tt>configure</tt> that you're trying to cross-compile for the compute nodes.
-
 = Installing Autotools =
 
 Some people need special versions of autotools (autoconf, automake, libtool) because they work on a code that is obtained from a source repository or for whatever reason does not have configure already.
