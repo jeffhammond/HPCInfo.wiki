@@ -1,5 +1,3 @@
-The Blue Gene/Q content has moved to [[Mira LAMMPS Documentation]].
-
 = Ensembles =
 
 An efficient of implement of ensemble jobs using the LAMMPS library interface, including support for parallel [http://www.plumed-code.org/ PLUMED] jobs, was developed by Luke Westby, Mladen Rasic, [https://www.alcf.anl.gov/staff-directory/adrian-lange Adrian Lange] and [[User:Jhammond|Jeff Hammond]] beginning in the summer of 2012.  Adrian is primarily responsible for development at this point.
