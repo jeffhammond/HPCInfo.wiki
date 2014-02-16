@@ -264,7 +264,8 @@ process_lib gcc $GCC_VERSION bz2 releases/gcc-$GCC_VERSION /bin/gcc "
 </pre>
 
 === Redundant ===
-<pre>#!/bin/bash +x
+<pre>
+#!/bin/bash +x
 
 JNUM=30
 
