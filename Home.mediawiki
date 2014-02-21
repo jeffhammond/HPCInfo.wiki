@@ -40,11 +40,7 @@ Parallelism is easier to find than most people think.  While [[Data Parallelism]
 
 [[MPQC]] is a massively parallel quantum chemistry code that uses portable software (MPI and Pthreads) and supports a limited range of methods (DFT and MP2).  MPQC also supports explicitly correlated ("R12") methods.
 
-[[MADNESS]] is a general-purpose numerical environment that doubles as a multiresolution quantum chemistry code.
-
 [[Dalton]] is a legacy quantum chemistry code that has rich functionality for molecular properties.  It runs reasonably well on [[Blue Gene]] systems.
-
-[[FreeON]] is a linear-scaling quantum chemistry code.
 
 [[LAMMPS]] is a widely-used, general purpose molecular dynamics code that runs on supercomputers.
 
