@@ -58,8 +58,6 @@ Parallelism is easier to find than most people think.  While [[Data Parallelism]
 
 == Build Systems ==
 
-[[CMake]]
-
 [[Autotools]]
 
 == Performance Tools and Debuggers ==
