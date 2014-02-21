@@ -52,11 +52,7 @@ Parallelism is easier to find than most people think.  While [[Data Parallelism]
 
 == Libraries ==
 
-[[Boost]]
-
 [[Elemental]] is a modern, parallel, dense linear algebra library.
-
-[[Eigen]] is a modern, serial, dense linear algebra library.
 
 == Compilers ==
 
