@@ -106,7 +106,7 @@ Intel Thread Building Blocks, or [[TBB]], provides dynamic and static parallelis
 
 == Machine-specific models ==
 
-[[DCMF]] was for [[Blue Gene/P]]
+[[DCMF]] was for Blue Gene/P.
 
 [[PAMI]] is for [[Blue Gene/Q]] and IBM PERCS.
 
@@ -127,14 +127,3 @@ Intel [[MIC]] is not really a supercomputer but rather a powerful coprocessor th
 [[Allocations]] is my page on how to get access to supercomputers (for free).
 
 [[Mac]] is not a supercomputer by any means but a lot of people use it for development.
-
-A summary of modern CPU hardware is [[CPU comparison|here]].
-
-= Wiki Help =
-
-* [http://en.wikibooks.org/wiki/MediaWiki_User_Guide/Text_Formatting MediaWiki User Guide]
-
-* [http://meta.wikimedia.org/wiki/Help:Contents User's Guide].
-* [http://www.mediawiki.org/wiki/Manual:Configuration_settings Configuration settings list]
-* [http://www.mediawiki.org/wiki/Manual:FAQ MediaWiki FAQ]
-* [https://lists.wikimedia.org/mailman/listinfo/mediawiki-announce MediaWiki release mailing list]
