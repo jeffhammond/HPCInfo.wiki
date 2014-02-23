@@ -2,19 +2,19 @@ Welcome to the HPCInfo wiki by [[Jeff Hammond]].
 
 I need to move most of the content to http://jeffhammond.github.io/HPCInfo/ but for now I just want to clone https://wiki.alcf.anl.gov/parts/index.php 
 
-= Programmer Resources =
+## Programmer Resources
 
-== Parallelism ==
+### Parallelism
 
 Parallelism is easier to find than most people think.  While [[Data Parallelism]] can be difficult, it is often the case that serial codes can be made to run faster using [[Task Parallelism]].
 
 [http://www.cs.rochester.edu/research/synchronization/pseudocode/ss.html Algorithms for Scalable Synchronization on Shared-Memory Multiprocessors]
 
-== Performance Tuning ==
+### Performance Tuning
 
 [[Tuning Transpose]] is a tutorial I've used in ALCF workshops in the past.
 
-== External Links ==
+### External Links
 
 * [http://fortran90.org/ Fortran information]
 * [http://spiral.ece.cmu.edu:8080/pub-spiral/abstract.jsp?id=100 How To Write Fast Numerical Code: A Small Introduction]
@@ -32,9 +32,9 @@ Parallelism is easier to find than most people think.  While [[Data Parallelism]
 * [http://blogs.utexas.edu/jdm4372/ John McCalpin's blog]
 * [http://web.ornl.gov/~8vt/readingList.html Roscoe Bartlett's links on C++ Software Engineering]
 
-= Software =
+## Software
 
-== Applications ==
+### Applications
 
 [[NWChem]] is a massively parallel quantum chemistry code that supports a wide variety of methods.
 
@@ -46,29 +46,29 @@ Parallelism is easier to find than most people think.  While [[Data Parallelism]
 
 [[Coupled cluster]] methods are of great interest to me.  I started writing this page for someone who wanted to learn about them.
 
-== Libraries ==
+### Libraries
 
 [[Elemental]] is a modern, parallel, dense linear algebra library.
 
-== Compilers ==
+### Compilers
 
 [[LLVM]]
 
 [[Preprocessor Macros]]
 
-== Build Systems ==
+### Build Systems
 
 [[Autotools]]
 
-== Performance Tools and Debuggers ==
+### Performance Tools and Debuggers
 
 * My favorite tool is the Kernighan debugger ("The most effective debugging tool is still careful thought, coupled with judiciously placed print statements." - Brian Kernighan in "Unix for Beginners"), not because I like print statements, but because it is too easy to avoid careful thought when using fancy tools.
 * I find there is still nothing better than GDB and Valgrind for debugging tricky errors.
 * For performance measurement, I use [http://tau.uoregon.edu TAU], gprof and HPM (relevant only on Blue Gene).
 
-= Programming Models and Runtimes =
+## Programming Models and Runtimes
 
-== The standard models ==
+### The standard models
 
 [[MPI]] is far and away the most popular parallel programming and is used in more than 99% of the parallel applications that run on modern supercomputers and clusters.
 
@@ -76,7 +76,7 @@ Parallelism is easier to find than most people think.  While [[Data Parallelism]
 
 While Charm++ is not widely used in the way that MPI is, NAMD is arguably the most widely used code in all of open science, hence one can argue that Charm++ is used by the tens of thousands of people running NAMD.
 
-== PGAS models ==
+### PGAS models
 
 See [[PGAS]] for an overview.  Note that I conflate PGAS with one-sided despite understanding the difference between the two.  If a one-sided model takes remote addresses as an argument, that's close enough to PGAS for my purposes.
 
@@ -88,9 +88,9 @@ See [[PGAS]] for an overview.  Note that I conflate PGAS with one-sided despite 
 
 [[MPI3-RMA]] provides all of the communication features required by ''most'' PGAS models.
 
-== Threading models ==
+### Threading models
 
-=== Library-Based Models ===
+#### Library-Based Models
 
 [[Pthreads]] is common for systems programming and for codes like MADNESS and MPQC that require a more dynamic threading model than [[OpenMP]] provides.  Using Pthreads from C and C++ is straightforward but not so much from other languages (e.g. Fortran).
 
@@ -98,13 +98,13 @@ Intel Thread Building Blocks (TBB), provides dynamic and static parallelism for 
 
 OpenCL is an industry-standard interface for GPUs.  It's probably best described as a compiler target.
 
-=== Language Extensions/Directives ===
+#### Language Extensions/Directives
 
 [[OpenMP]] is probably the most common threading model for scientific applications.  It is primarily a fork-join model and well-suited for data parallelism.  Implementing more complex parallel motifs can be more challenging.
 
 [[OpenACC]] is a directive-based model that resembles OpenMP, but explicitly targets accelerators.  At least some of the features of OpenACC will be part of OpenMP 4.
 
-== Machine-specific models ==
+### Machine-specific models
 
 [[DCMF]] was for Blue Gene/P.
 
@@ -114,7 +114,7 @@ OpenCL is an industry-standard interface for GPUs.  It's probably best described
 
 [[CUDA]] is the best way to get performance out of an NVIDIA GPU.  Do not let anyone tell you otherwise.
 
-= Supercomputers =
+## Supercomputers
 
 [[Blue Gene]] systems are developed by IBM.
 
