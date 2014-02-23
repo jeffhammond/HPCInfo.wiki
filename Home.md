@@ -21,10 +21,9 @@ Parallelism is easier to find than most people think.  While [[Data Parallelism]
 * [Is Parallel Programming Hard, And, If So, What Can You Do About It?](http://kernel.org/pub/linux/kernel/people/paulmck/perfbook/perfbook.html)
 * [Fast Barrier for x86 Platforms](http://www.spiral.net/software/barrier.html)
 * [Concurrency Kit](http://concurrencykit.org/index.html)
-* C99 <tt>restrict</tt>: 
-** [How to Use the restrict Qualifier in C](http://dsc.sun.com/solaris/articles/cc_restrict.html)
-** [Demystifying The Restrict Keyword](http://cellperformance.beyond3d.com/articles/2006/05/demystifying-the-restrict-keyword.html)
-** [Restricted Pointers in C](http://www.lysator.liu.se/c/restrict.html)
+* [How to Use the restrict Qualifier in C](http://dsc.sun.com/solaris/articles/cc_restrict.html)
+* [Demystifying The Restrict Keyword](http://cellperformance.beyond3d.com/articles/2006/05/demystifying-the-restrict-keyword.html)
+* [Restricted Pointers in C](http://www.lysator.liu.se/c/restrict.html)
 * [Kaz's links for low-level hackers](http://www.mcs.anl.gov/~kazutomo/links.html)
 * [Agner Fog's Software optimization resources](http://www.agner.org/optimize/)
 * [The GotoBLAS/BLIS Approach to Optimizing Matrix-Matrix Multiplication](http://wiki.cs.utexas.edu/rvdg/HowToOptimizeGemm/)
