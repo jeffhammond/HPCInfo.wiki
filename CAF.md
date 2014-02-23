@@ -2,7 +2,7 @@
 
 Coarrays are part of the Fortran standard.  See http://www.co-array.org/ for details.
 
-John Mellor-Crummey's group at Rice has an alternative view about Coarray Fortran that is summarized on [http://en.wikipedia.org/wiki/Coarray_Fortran Wikipedia].
+John Mellor-Crummey's group at Rice has an alternative view about Coarray Fortran that is summarized on [Wikipedia](http://en.wikipedia.org/wiki/Coarray_Fortran).
 
 I found ftp://ftp.numerical.rl.ac.uk/pub/talks/jkr.reading.5XI08.pdf and http://www.co-array.org/caf_intro.htm helpful when writing examples.
 
@@ -10,9 +10,9 @@ I found ftp://ftp.numerical.rl.ac.uk/pub/talks/jkr.reading.5XI08.pdf and http://
 
 Coarrays are part of the Fortran 2008 standard and must be supported by any F08-compliant compiler.
 
-The [http://www2.cs.uh.edu/~openuh/ OpenUH] compiler is an open-source implementation of CAF.  Rice provides an open-source implementation of [http://caf.rice.edu/download.html CAF 2.0].
+The [OpenUH](http://www2.cs.uh.edu/~openuh/) compiler is an open-source implementation of CAF.  Rice provides an open-source implementation of [ CAF 2.0](http://caf.rice.edu/download.html).
 
-Cray's Fortran compiler supports CAF and the performance is known to be good.  The Intel Fortran compiler also supports CAF but the performance is known to be bad (see [https://sites.google.com/a/lbl.gov/pgas12/home/contributed-papers "Evaluation of the Coarray Fortran Programming Model on the Example of a Lattice Boltzmann Code").  I have no experience with other vendor implementations of CAF.
+Cray's Fortran compiler supports CAF and the performance is known to be good.  The Intel Fortran compiler also supports CAF but the performance is known to be bad (see ["Evaluation of the Coarray Fortran Programming Model on the Example of a Lattice Boltzmann Code"](https://sites.google.com/a/lbl.gov/pgas12/home/contributed-papers).  I have no experience with other vendor implementations of CAF.
 
 ## Example Code 
 
