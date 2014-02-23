@@ -1,4 +1,4 @@
-== Background ==
+## Background
 
 Coarrays are part of the Fortran standard.  See http://www.co-array.org/ for details.
 
@@ -6,7 +6,7 @@ John Mellor-Crummey's group at Rice has an alternative view about Coarray Fortra
 
 I found ftp://ftp.numerical.rl.ac.uk/pub/talks/jkr.reading.5XI08.pdf and http://www.co-array.org/caf_intro.htm helpful when writing examples.
 
-== Implementations ==
+## Implementations
 
 Coarrays are part of the Fortran 2008 standard and must be supported by any F08-compliant compiler.
 
@@ -14,63 +14,6 @@ The [http://www2.cs.uh.edu/~openuh/ OpenUH] compiler is an open-source implement
 
 Cray's Fortran compiler supports CAF and the performance is known to be good.  The Intel Fortran compiler also supports CAF but the performance is known to be bad (see [https://sites.google.com/a/lbl.gov/pgas12/home/contributed-papers "Evaluation of the Coarray Fortran Programming Model on the Example of a Lattice Boltzmann Code").  I have no experience with other vendor implementations of CAF.
 
-== Example Code ==
+## Example Code 
 
-=== Hello, World ===
-
-<pre>
-      program hello
-      implicit none
-      print*,'i am ',this_image(),' of ',num_images()
-      end program hello
-</pre>
-
-=== Critical Example ===
-
-<pre>
-      program atomic
-      implicit none
-      integer :: i[*]
-      integer :: n
-      i = 0
-      critical
-        i[1] = i[1] + this_image()
-      end critical
-      sync all
-      if (this_image().eq.1) then
-        n = num_images()
-        print*,n,' images'
-        print*,'i[1] = ',i[1]
-        print*,'n*(n+1)/2',n*(n+1)/2
-      end if
-      end program atomic
-</pre>
-
-=== Makefile ===
-
-<pre>
-# Cray XE6
-# requires "module swap PrgEnv-pgi PrgEnv-cray"
-FTN      = ftn -h caf
-LIBS     = -lhugetlbfs
-
-FTNFLAGS = -O2
-LD       = $(FTN)
-LDFLAGS  = $(FTNFLAGS)
-
-all: hello.x atomic.x
-
-%.x: %.o
-	$(LD) $(LDFLAGS) $< $(LIBS) -o $@
-
-%.o: %.f
-	$(FTN) $(FTNFLAGS) -c $< -o $@
-
-clean:
-	-rm -f *.o
-
-realclean: clean
-	-rm -f *.x
-
-distclean: realclean
-</pre>
+See ./coarray-f in this repo.
