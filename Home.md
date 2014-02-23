@@ -107,7 +107,7 @@ OpenCL is an industry-standard interface for GPUs.  It's probably best described
 
 [[DCMF]] was for Blue Gene/P.
 
-[[PAMI]] is for [[Blue Gene/Q]] and IBM PERCS.
+[[PAMI]] is for [Blue Gene/Q](https://wiki.alcf.anl.gov/parts/index.php/Blue_Gene/Q) and IBM PERCS.
 
 [[DMAPP]] is for [[Cray]] systems.
 
@@ -115,7 +115,7 @@ OpenCL is an industry-standard interface for GPUs.  It's probably best described
 
 ## Supercomputers
 
-[[Blue Gene]] systems are developed by IBM.
+Blue Gene systems are developed by IBM.
 
 The [[K computer]] was developed by Fujitsu.
 
