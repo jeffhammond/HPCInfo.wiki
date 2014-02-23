@@ -8,7 +8,7 @@ I need to move most of the content to http://jeffhammond.github.io/HPCInfo/ but 
 
 Parallelism is easier to find than most people think.  While [[Data Parallelism]] can be difficult, it is often the case that serial codes can be made to run faster using [[Task Parallelism]].
 
-[http://www.cs.rochester.edu/research/synchronization/pseudocode/ss.html Algorithms for Scalable Synchronization on Shared-Memory Multiprocessors]
+[Algorithms for Scalable Synchronization on Shared-Memory Multiprocessors](http://www.cs.rochester.edu/research/synchronization/pseudocode/ss.html)
 
 ### Performance Tuning
 
