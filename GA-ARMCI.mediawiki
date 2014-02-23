@@ -9,5 +9,5 @@ See [http://code.google.com/p/hpcinchemistrytutorial/ hpcinchemistrytutorial] on
 Global Arrays is a library that implements the [[PGAS]] programming model.
 
 == ARMCI Example ==
- 
+
 See ga-armci/armci/put.c in this repo.
