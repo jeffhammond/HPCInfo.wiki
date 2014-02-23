@@ -1,8 +1,8 @@
-= Language Standard =
+# Language Standard 
 
 See the [http://code.google.com/p/upc-specification/ UPC specification repo on Google Code].
 
-= Implementations =
+# Implementations 
 
 * Cray has a high-quality UPC implementation in their compiler toolchain.  Obviously, you need to own a Cray supercomputer to have the Cray UPC compiler.  The Cray UPC compiler targets [[DMAPP]] as the low-level runtime system.
 
@@ -12,13 +12,13 @@ See the [http://code.google.com/p/upc-specification/ UPC specification repo on G
 
 * Other vendors support UPC, including IBM and HP, but I have no experience with those.
 
-= Documentation =
+# Documentation
 
 [http://upc.lbl.gov/docs/ Berkeley UPC documentation]
 
 [http://upc.gwu.edu/ GWU UPC page]
 
-= Sample Programs =
+# Sample Programs 
 
 See ./upc in this repo.  If you have a [[Cray]] XE6 and do <tt>module swap PrgEnv-pgi PrgEnv-cray</tt>, you can use the Makefile.  
 
