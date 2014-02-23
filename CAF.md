@@ -12,7 +12,7 @@ Coarrays are part of the Fortran 2008 standard and must be supported by any F08-
 
 The [OpenUH](http://www2.cs.uh.edu/~openuh/) compiler is an open-source implementation of CAF.  Rice provides an open-source implementation of [ CAF 2.0](http://caf.rice.edu/download.html).
 
-Cray's Fortran compiler supports CAF and the performance is known to be good.  The Intel Fortran compiler also supports CAF but the performance is known to be bad (see ["Evaluation of the Coarray Fortran Programming Model on the Example of a Lattice Boltzmann Code"](https://sites.google.com/a/lbl.gov/pgas12/home/contributed-papers).  I have no experience with other vendor implementations of CAF.
+Cray's Fortran compiler supports CAF and the performance is known to be good.  The Intel Fortran compiler also supports CAF but the performance is known to be bad (see ["Evaluation of the Coarray Fortran Programming Model on the Example of a Lattice Boltzmann Code"](https://sites.google.com/a/lbl.gov/pgas12/home/contributed-papers)).  I have no experience with other vendor implementations of CAF.
 
 ## Example Code 
 
