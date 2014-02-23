@@ -63,7 +63,7 @@ Parallelism is easier to find than most people think.  While [[Data Parallelism]
 
 * My favorite tool is the Kernighan debugger ("The most effective debugging tool is still careful thought, coupled with judiciously placed print statements." - Brian Kernighan in "Unix for Beginners"), not because I like print statements, but because it is too easy to avoid careful thought when using fancy tools.
 * I find there is still nothing better than GDB and Valgrind for debugging tricky errors.
-* For performance measurement, I use [http://tau.uoregon.edu TAU], gprof and HPM (relevant only on Blue Gene).
+* For performance measurement, I use [TAU](http://tau.uoregon.edu), gprof and HPM (relevant only on Blue Gene).
 
 ## Programming Models and Runtimes
 
