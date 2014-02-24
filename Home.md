@@ -1,4 +1,4 @@
-Welcome to the HPCInfo wiki by [[Jeff Hammond]].
+Welcome to the HPCInfo wiki by [Jeff Hammond](http://jeffhammond.github.io/).
 
 I need to move most of the content to http://jeffhammond.github.io/HPCInfo/ but for now I just want to clone https://wiki.alcf.anl.gov/parts/index.php 
 
