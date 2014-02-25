@@ -21,7 +21,7 @@ brew install --HEAD llvm35 --with-clang --with-libcxx --rtti
 
 ## Macports =
 
-'''I abandoned Macports completely after it switched my ABI to i386 without asking and broke absolutely everything horribly.  Now I use Homebrew instead.'''
+**I abandoned Macports completely after it switched my ABI to i386 without asking and broke absolutely everything horribly.  Now I use Homebrew instead.**
 
 - http://superuser.com/questions/80168/how-to-uninstall-all-unused-versions-of-a-macports-package-at-once
 - http://stackoverflow.com/questions/10319314/prevent-macports-from-installing-pre-built-package (in particular <tt>port -s -v install package +options</tt>)
