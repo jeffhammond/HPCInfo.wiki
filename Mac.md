@@ -2,7 +2,7 @@ A Mac is not a supercomputer but I had to sell out and get one so I have to tole
 
 ## BLAS and LAPACK
 
-```LIBS=-framework Accelerate```.  Read <tt>man Accelerate</tt> for more information.
+```LIBS=-framework Accelerate```.  Read ```man Accelerate``` for more information.
 
 ## LLVM
 
