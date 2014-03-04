@@ -17,6 +17,7 @@ This is Jeff's TODO list for the MPI Forum, as opposed to any implementation.  F
 == RMA Enhancements ==
 
 * [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/369 RMA <tt>same_disp</tt> key (#369)]
+* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/396 RMA needs new assertions for passive-target epochs (#396)]
 * [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/397 extend the use of <tt>MPI_WIN_SHARED_QUERY</tt> to all windows (#397)]
 * [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/398 request-based remote completion for RMA (#398)]
 * [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/399 generalize <tt>same_op_no_op</tt> and allow user to specify all ops to be used (#399)]
