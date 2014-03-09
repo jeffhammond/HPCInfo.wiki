@@ -291,3 +291,14 @@ int  omp_test_nest_lock(omp_nest_lock_t *lock)
 }
 #endif
 ```
+
+# Open-Source Runtime Implementations
+
+## Background
+
+* http://openmp.llvm.org/
+
+## Intel OSS OpenMP runtime library
+
+* http://www.openmprtl.org/
+* https://github.com/pathscale/openmprtl/
