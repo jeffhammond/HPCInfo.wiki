@@ -22,7 +22,7 @@ We have some data that will go here eventually.
 
 == Development ==
 
-* [[LLVM OpenMP Notes]]
+* See [[OpenMP]] for OpenMP-related info
 * https://github.com/pathscale/openmprtl - Intel OpenMP runtime on Github
 * http://www.openmprtl.org - Intel OpenMP runtime
 * https://github.com/hyp/flang Fortran front-end
