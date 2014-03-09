@@ -12,7 +12,7 @@ I'll try to put more information here in the future.
 # Projects using TCE
 
 * [[NWChem]]
-* [[MPQC]] (used (SMITH)[https://github.com/nubakery/smith1], an offspring of TCE).
+* [[MPQC]] (used [SMITH](https://github.com/nubakery/smith1), an offspring of TCE).
 * UTChem
 
 # Source
