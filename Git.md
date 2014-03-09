@@ -1,4 +1,4 @@
-= Documentation and Useful Tips =
+# Documentation and Useful Tips
 
 * http://git-scm.com/book
 * https://git.wiki.kernel.org/index.php/GitDocumentation
@@ -12,16 +12,16 @@
 * http://nuclearsquid.com/writings/git-tricks-tips-workflows/
 * http://tom.preston-werner.com/2009/05/19/the-git-parable.html
 
-= Visualization = 
+# Visualization
 
 * https://github.com/esc/git-big-picture
 * https://code.google.com/p/gitgraph/
 
-= ALCF Install =
+# ALCF Install 
 
-<pre>
+```
 cd /soft/versioning/git/github/
 git checkout tags/v1.8.3.4
 make prefix=/soft/versioning/git/1.8.3.4 all NO_OPENSSL=YesPlease NO_EXPAT=YesPlease 
 make prefix=/soft/versioning/git/1.8.3.4 install NO_OPENSSL=YesPlease NO_EXPAT=YesPlease 
-</pre>
+```
