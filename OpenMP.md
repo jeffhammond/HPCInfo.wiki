@@ -1,21 +1,21 @@
-= Specification =
+# Specification
 
-See the [http://openmp.org/wp/openmp-specifications/ OpenMP home page] for the latest specification.
+See the [OpenMP home page](http://openmp.org/wp/openmp-specifications/) for the latest specification.
 
 On Blue Gene/Q, the IBM XL compilers provide support for OpenMP v3.1. The GNU compilers provide support for OpenMP v3.0, although .  LLVM does not yet support OpenMP on any platform.
 
 More information about OpenMP support in GCC can be found at http://gcc.gnu.org/wiki/openmp and http://gcc.gnu.org/projects/gomp/.
 
-= Documentation =
+# Documentation
 
-The [https://computing.llnl.gov/tutorials/openMP/ LLNL OpenMP page] is the best description I've found anywhere.  Blaise Barney is awesome.
+The [LLNL OpenMP page](https://computing.llnl.gov/tutorials/openMP/) is the best description I've found anywhere.  Blaise Barney is awesome.
 
-NERSC has an [http://www.nersc.gov/assets/Uploads/IntroToOpenMP.pdf OpenMP tutorial] as well.
+NERSC has an [OpenMP tutorial)http://www.nersc.gov/assets/Uploads/IntroToOpenMP.pdf) as well.
 
-= Dummy Runtime =
+# Dummy Runtime
 
-== omp.h ==
-<pre>
+## omp.h
+```
 /* 
  * Copyright(c) 2005-2013 PathScale Inc.
  * Copyright(c) 2013-     Argonne National Laboratory. 
@@ -87,10 +87,10 @@ extern int  omp_test_nest_lock(omp_nest_lock_t *lock);
 #endif
 
 #endif /* include_omp_h */
-</pre>
+```
 
-== omp.c ==
-<pre>
+## omp.c
+```
 /* 
  * Copyright(c) 2013-     Argonne National Laboratory. 
  *
@@ -290,4 +290,4 @@ int  omp_test_nest_lock(omp_nest_lock_t *lock)
 #ifdef __cplusplus
 }
 #endif
-</pre>
+```
