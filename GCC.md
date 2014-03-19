@@ -263,7 +263,7 @@ process_lib gcc $GCC_VERSION bz2 releases/gcc-$GCC_VERSION /bin/gcc "
   --with-isl=$GCC_DIR --disable-isl-version-check
 ```
 
-=== Redundant ===
+### Redundant
 ```
 #!/bin/bash +x
 
