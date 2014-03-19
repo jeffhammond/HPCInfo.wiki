@@ -238,12 +238,12 @@ process_lib() {
     fi
 }
 
-process_lib gmp $GMP_VERSION bz2 infrastructure include/gmp.h
-process_lib mpfr $MPFR_VERSION bz2 infrastructure include/mpfr.h "--with-gmp=$GCC_DIR"
-process_lib mpc $MPC_VERSION gz infrastructure include/mpc.h "--with-gmp=$GCC_DIR"
-process_lib isl $ISL_VERSION bz2 infrastructure include/isl.h "--with-gmp-prefix=$GCC_DIR \
+process_lib gmp $GMP_VERSION bz2 infrastructure lib/libgmp.a
+process_lib mpfr $MPFR_VERSION bz2 infrastructure lib/libmpfr.a "--with-gmp=$GCC_DIR"
+process_lib mpc $MPC_VERSION gz infrastructure lib/libmpc.a "--with-gmp=$GCC_DIR"
+process_lib isl $ISL_VERSION bz2 infrastructure lib/libisl.a "--with-gmp-prefix=$GCC_DIR \
 --with-gcc-arch=$CPU"
-process_lib cloog $CLOOG_VERSION gz infrastructure include/cloog.h "--with-gmp-prefix=$GCC_DIR \
+process_lib cloog $CLOOG_VERSION gz infrastructure lib/libcloog-isl.a "--with-gmp-prefix=$GCC_DIR \
 --with-isl-prefix=$GCC_DIR --with-gcc-arch=$CPU"
 
 
@@ -289,7 +289,7 @@ cd ${GCC_BUILD}
 TOOL=gmp
 TDIR=${TOOL}-${GMP_VERSION}
 FILE=${TDIR}.tar.bz2
-INSTALLED=${GCC_DIR}/include/gmp.h
+INSTALLED=${GCC_DIR}/lib/libgmp.a
 if [ -d ${TDIR} ] ; then
   echo ${TDIR} already exists! Using existing copy.
 else
@@ -316,7 +316,7 @@ cd ${GCC_BUILD}
 TOOL=mpfr
 TDIR=${TOOL}-${MPFR_VERSION}
 FILE=${TDIR}.tar.bz2
-INSTALLED=${GCC_DIR}/include/mpfr.h
+INSTALLED=${GCC_DIR}/lib/libmpfr.a
 if [ -d ${TDIR} ] ; then
   echo ${TDIR} already exists! Using existing copy.
 else
@@ -343,7 +343,7 @@ cd ${GCC_BUILD}
 TOOL=mpc
 TDIR=${TOOL}-${MPC_VERSION}
 FILE=${TDIR}.tar.gz
-INSTALLED=${GCC_DIR}/include/mpc.h
+INSTALLED=${GCC_DIR}/lib/libmpc.a
 if [ -d ${TDIR} ] ; then
   echo ${TDIR} already exists! Using existing copy.
 else
@@ -370,7 +370,7 @@ cd ${GCC_BUILD}
 TOOL=isl
 TDIR=${TOOL}-${ISL_VERSION}
 FILE=${TDIR}.tar.bz2
-INSTALLED=${GCC_DIR}/include/isl.h
+INSTALLED=${GCC_DIR}/lib/libisl.a
 if [ -d ${TDIR} ] ; then
   echo ${TDIR} already exists! Using existing copy.
 else
@@ -397,7 +397,7 @@ cd ${GCC_BUILD}
 TOOL=cloog
 TDIR=${TOOL}-${CLOOG_VERSION}
 FILE=${TDIR}.tar.gz
-INSTALLED=${GCC_DIR}/include/cloog.h
+INSTALLED=${GCC_DIR}/lib/libcloog-isl.a
 if [ -d ${TDIR} ] ; then
   echo ${TDIR} already exists! Using existing copy.
 else
