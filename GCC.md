@@ -466,3 +466,68 @@ else
   fi
 fi
 ```
+
+### Snapshot
+```
+#!/bin/bash +x
+
+JNUM=30
+
+FTP_HOST=ftp://gcc.gnu.org/pub/gcc
+GCC_VERSION=4.9-20140316
+
+CPU=power7
+
+GCC_BUILD=/tmp/$USER
+GCC_DIR=$HOME/GCC/$HOST/${GCC_VERSION}
+
+mkdir -p ${GCC_BUILD}
+
+cd ${GCC_BUILD}
+TOOL=gcc
+TDIR=${TOOL}-${GCC_VERSION}
+FILE=${TDIR}.tar.bz2
+INSTALLED=${GCC_DIR}/bin/gcc
+if [ -d ${TDIR} ] ; then
+  echo ${TDIR} already exists! Using existing copy.
+else
+  if [ -f ${FILE} ] ; then
+    echo ${FILE} already exists! Using existing copy.
+  else
+    wget ${FTP_HOST}/snapshots/${GCC_VERSION}/gcc-${GCC_VERSION}/${FILE}
+  fi
+  echo Unpacking ${FILE}                                                                                                                                              
+  tar -xjf ${FILE}
+fi
+if [ -f ${INSTALLED} ] ; then
+  echo ${INSTALLED} already exists! Skipping build.
+else
+  cd ${GCC_BUILD}/${TDIR}
+  ./contrib/download_prerequisites
+  # see http://gcc.gnu.org/wiki/FAQ#gnu_stubs-32.h
+  # for info about --disable-multilib
+  # I removed --disable-isl-version-check for the 4.9 build
+  mkdir build ; cd build  && \
+  ../configure \
+  --disable-multilib \
+  --enable-threads=posix \
+  --enable-checking=release \
+  --with-system-zlib \
+  --enable-__cxa_atexit \
+  --enable-languages=c,c++,fortran \
+  --with-tune=$CPU \
+  --enable-bootstrap \
+  --enable-lto \
+  --with-gmp \
+  --with-mpfr \
+  --with-mpc \
+  --with-cloog \
+  --with-isl  \
+  --prefix=$GCC_DIR && \
+  make -j$JNUM && make install
+  if [ "x$?" != "x0" ] ; then
+    echo FAILURE 1
+    exit
+  fi
+fi
+```
