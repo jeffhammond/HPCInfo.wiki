@@ -20,7 +20,8 @@
 # ALCF Install 
 
 ```
-cd /soft/versioning/git/github/
+git clone https://github.com/git/git
+cd git
 git checkout tags/v1.8.3.4
 make prefix=/soft/versioning/git/1.8.3.4 all NO_OPENSSL=YesPlease NO_EXPAT=YesPlease 
 make prefix=/soft/versioning/git/1.8.3.4 install NO_OPENSSL=YesPlease NO_EXPAT=YesPlease 
