@@ -494,7 +494,7 @@ else
   if [ -f ${FILE} ] ; then
     echo ${FILE} already exists! Using existing copy.
   else
-    wget ${FTP_HOST}/snapshots/${GCC_VERSION}/gcc-${GCC_VERSION}/${FILE}
+    wget ${FTP_HOST}/snapshots/${GCC_VERSION}/${FILE}
   fi
   echo Unpacking ${FILE}                                                                                                                                              
   tar -xjf ${FILE}
@@ -518,11 +518,6 @@ else
   --with-tune=$CPU \
   --enable-bootstrap \
   --enable-lto \
-  --with-gmp \
-  --with-mpfr \
-  --with-mpc \
-  --with-cloog \
-  --with-isl  \
   --prefix=$GCC_DIR && \
   make -j$JNUM && make install
   if [ "x$?" != "x0" ] ; then
