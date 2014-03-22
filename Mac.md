@@ -11,7 +11,10 @@ A Mac is not a supercomputer but I had to sell out and get one so I have to tole
 ## Homebrew
 
 - http://brew.sh/
-- http://www.commandlinefu.com/commands/view/4831/update-all-packages-installed-via-homebrew (<tt>brew update && brew install `brew outdated`</tt>)
+- http://www.commandlinefu.com/commands/view/4831/update-all-packages-installed-via-homebrew
+```
+brew update && brew install `brew outdated`
+```
 
 ### LLVM
 
