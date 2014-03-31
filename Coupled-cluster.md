@@ -38,4 +38,4 @@ Coupled cluster is denoted CC throughout.
 
 [TCE](http://www.csc.lsu.edu/~gb/TCE/) (used by [[NWChem]])
 
-[TiledArray](http://code.google.com/p/tiledarray/) (uses [[MADNESS]])
+[TiledArray](http://code.google.com/p/tiledarray/) (uses MADNESS)
