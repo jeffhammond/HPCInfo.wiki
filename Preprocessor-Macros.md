@@ -20,7 +20,6 @@ Macro|Purpose
 ``__GNUC__``|Version
 ``__GNUC_MINOR__``|Revision
 ``__GNUC_PATCHLEVEL__``|Patch (introduced in version 3.0)
----|---
 
 ## Clang/LLVM
 
@@ -30,7 +29,6 @@ Macro|Purpose
 ``__clang_major__``|Version
 ``__clang_minor__``|Revision
 ``__clang_patchlevel__``|Patch
----|---
 
 ## Intel
 
@@ -38,7 +36,6 @@ Macro|Purpose
 ---|---
 ``__INTEL_COMPILER ``|Identification
 ``__INTEL_COMPILER ``|Version (Format: VRP, where V = Version, R = Revision, P = Patch)
----|---
 
 ## Cray
 
@@ -47,7 +44,6 @@ Macro|Purpose
 ``_CRAYC ``|Identification
 ``_RELEASE ``|Version
 ``_RELEASE_MINOR ``|Revision
----|---
 
 ## IBM
 
@@ -59,7 +55,6 @@ Macro|Purpose
 ``__IBMCPP__ ``|Identification
 ``__IBMC__ ``|Version (Format: VRP, where V = Version, R = Revision, P = Patch)
 ``__IBMCPP__ ``|Version (Format: VRP, where V = Version, R = Revision, P = Patch)
----|---
 
 ## PGI
 
@@ -69,17 +64,22 @@ Macro|Purpose
 ``__PGIC__ ``|Version
 ``__PGIC_MINOR__ ``|Revision
 ``__PGIC_PATCHLEVEL__ ``|Patch
----|---
 
 # Programming Models
 
 ## MPI
 
-<table border="1" cellpadding="5" cellspacing="0">
-<tr><th>Macro</th><th>Meaning</th></tr>
-<tr><td>MPI_VERSION</td><td>The major version number of the MPI implementation.  Defined to be 3 for MPI 3.0, for example.</td></tr>
-<tr><td>MPI_SUBVERSION</td><td>The minor version number of the MPI implementation.  Defined to be 0 for MPI 3.0, for example.</td></tr>
-</table>
+Macro|Purpose
+---|---
+``MPI_VERSION ``|Version
+``MPI_SUBVERSION ``|Revision
+``MPICH``|Identification of MPICH
+``MPICH_NUMVERSION ``|MPICH Version for numerical comparison (See ``mpi.h`` for details)
+``MPICH_VERSION ``|MPICH Version as string
+``OPEN_MPI``|Identification of OpenMPI
+``OMPI_MAJOR_VERSION ``|OpenMPI Version
+``OMPI_MINOR_VERSION ``|OpenMPI Revision
+``OMPI_RELEASE_VERSION ``|OpenMPI Patch Level
 
 ## OpenMP
 
