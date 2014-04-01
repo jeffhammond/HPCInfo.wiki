@@ -25,10 +25,11 @@ Macro|Purpose
 
 Macro|Purpose
 ---|---
-``__clang__``|Identification
-``__clang_major__``|Version
-``__clang_minor__``|Revision
-``__clang_patchlevel__``|Patch
+``__llvm__``|Identification of LLVM
+``__clang__``|Identification of Clang
+``__clang_major__``|Clang Version
+``__clang_minor__``|Clang Revision
+``__clang_patchlevel__``|Clang Patch
 
 ## Intel
 
