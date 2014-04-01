@@ -13,7 +13,7 @@ With GCC, you can get the predefined macros using <tt>gcc -dM -E - < /dev/null</
 # Languages
 
 Language|Macro|Details
----|---
+---|---|---
 C89|``__STDC__``|ANSI X3.159-1989
 C90|``__STDC_VERSION__``| ISO/IEC 9899:1990
 C94|``__STDC_VERSION__ = 199409L ``| ISO/IEC 9899-1:1994
