@@ -10,6 +10,22 @@ See [Pre-defined C/C++ Compiler Macros](http://sourceforge.net/p/predef/wiki/Hom
 
 With GCC, you can get the predefined macros using <tt>gcc -dM -E - < /dev/null</tt>.
 
+# Languages
+
+Language|Macro|Details
+---|---
+C89|``__STDC__``|ANSI X3.159-1989
+C90|``__STDC_VERSION__``| ISO/IEC 9899:1990
+C94|``__STDC_VERSION__ = 199409L ``| ISO/IEC 9899-1:1994
+C99|``__STDC_VERSION__ = 199901L ``| ISO/IEC 9899:1999
+C11|``__STDC_VERSION__ = 201112L ``| ISO/IEC 9899:2011
+C++98|``__cplusplus = 199711L``|ISO/IEC 14882:1998
+C++11|``__cplusplus = 201103L``|ISO/IEC 14882:2011
+UPC|``__UPC__``|UPC Identification
+UPC|``__UPC_DYNAMIC_THREADS__``|The integer constant 1 in the dynamic THREADS translation environment.
+UPC|``__UPC_STATIC_THREADS__``|The integer constant 1 in the static THREADS translation environment.</td>
+OpenMP|``_OPENMP``|OpenMP Identification
+
 # Compilers
 
 ## GCC
@@ -82,23 +98,7 @@ Macro|Purpose
 ``OMPI_MINOR_VERSION ``|OpenMPI Revision
 ``OMPI_RELEASE_VERSION ``|OpenMPI Patch Level
 
-## OpenMP
-
-OpenMP requires the definition of <tt>_OPENMP</tt> when a compiler supporting its use is employed.
-
-## UPC
-
-UPC is not related to the architecture per se, but it is related in some cases.
-
-From [http://docs.cray.com/cgi-bin/craydoc.cgi?mode=View;id=S-2179-80;idx=books_search;this_sort=release_date%20desc;q=preprocessor%20macros;type=books;title=Cray%20C%20and%20C%2b%2b%20Reference%20Manual Cray's UPC documentation] (i.e. reliable):
-<table border="1" cellpadding="5" cellspacing="0">
-<tr><th>Macro</th><th>Meaning</th></tr>
-<tr><td>__UPC__</td><td>Indicates a conforming UPC implementation.</td></tr>
-<tr><td>__UPC_DYNAMIC_THREADS__</td><td>The integer constant 1 in the dynamic THREADS translation environment.</td></tr>
-<tr><td>__UPC_STATIC_THREADS__</td><td>The integer constant 1 in the static THREADS translation environment.</td></tr>
-</table>
-
-# Supercomputers
+# Architectures
 
 ## Cray
 
