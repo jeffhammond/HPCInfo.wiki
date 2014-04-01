@@ -34,11 +34,42 @@ Macro|Purpose
 
 ## Intel
 
+Macro|Purpose
+---|---
+``__INTEL_COMPILER ``|Identification
+``__INTEL_COMPILER ``|Version (Format: VRP, where V = Version, R = Revision, P = Patch)
+---|---
+
 ## Cray
+
+Macro|Purpose
+---|---
+``_CRAYC ``|Identification
+``_RELEASE ``|Version
+``_RELEASE_MINOR ``|Revision
+---|---
 
 ## IBM
 
+Macro|Purpose
+---|---
+``__xlc__ ``|Identification
+``__xlC__ ``|Identification
+``__IBMC__ ``|Identification
+``__IBMCPP__ ``|Identification
+``__IBMC__ ``|Version (Format: VRP, where V = Version, R = Revision, P = Patch)
+``__IBMCPP__ ``|Version (Format: VRP, where V = Version, R = Revision, P = Patch)
+---|---
+
 ## PGI
+
+Macro|Purpose
+---|---
+``__PGI ``|Identification
+``__PGIC__ ``|Version
+``__PGIC_MINOR__ ``|Revision
+``__PGIC_PATCHLEVEL__ ``|Patch
+---|---
 
 # Programming Models
 
