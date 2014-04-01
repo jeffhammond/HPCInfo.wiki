@@ -1,18 +1,18 @@
-= Overview =
+# Overview
 
 Preprocessor macros allow a user to write portable code in the face of non-portable features by enabling platform-specific code only when it is supported.
 
-= External Resources =
+# External Resources
 
-See [http://sourceforge.net/p/predef/wiki/Home/ Pre-defined C/C++ Compiler Macros] for an incredibly thorough list of preprocessor macros for various compilers, systems, etc.
+See [Pre-defined C/C++ Compiler Macros](http://sourceforge.net/p/predef/wiki/Home/) for an incredibly thorough list of preprocessor macros for various compilers, systems, etc.
 
-= Manual Extraction =
+# Manual Extraction
 
 With GCC, you can get the predefined macros using <tt>gcc -dM -E - < /dev/null</tt>.
 
-= Programming Models =
+# Programming Models
 
-== MPI ==
+## MPI
 
 <table border="1" cellpadding="5" cellspacing="0">
 <tr><th>Macro</th><th>Meaning</th></tr>
@@ -20,11 +20,11 @@ With GCC, you can get the predefined macros using <tt>gcc -dM -E - < /dev/null</
 <tr><td>MPI_SUBVERSION</td><td>The minor version number of the MPI implementation.  Defined to be 0 for MPI 3.0, for example.</td></tr>
 </table>
 
-== OpenMP ==
+## OpenMP
 
 OpenMP requires the definition of <tt>_OPENMP</tt> when a compiler supporting its use is employed.
 
-== UPC ==
+## UPC
 
 UPC is not related to the architecture per se, but it is related in some cases.
 
@@ -36,9 +36,9 @@ From [http://docs.cray.com/cgi-bin/craydoc.cgi?mode=View;id=S-2179-80;idx=books_
 <tr><td>__UPC_STATIC_THREADS__</td><td>The integer constant 1 in the static THREADS translation environment.</td></tr>
 </table>
 
-= Supercomputers =
+# Supercomputers
 
-== Cray ==
+## Cray
 
 Manually extracted from Cray compilers (i.e. verified):
 <table border="1" cellpadding="5" cellspacing="0">
@@ -68,7 +68,7 @@ From [http://lists.eecs.utk.edu/pipermail/perfapi-devel/attachments/20090908/523
 <tr><td>__crayx2</td><td>Defined on the Cray X2 architecture.</td></tr>
 </table>
 
-== Blue Gene ==
+## Blue Gene
 
 From [http://publib.boulder.ibm.com/infocenter/compbgpl/v9v111/index.jsp?topic=/com.ibm.bg9111.doc/bgusing/bg_platform_related.htm IBM Blue Gene/P compiler documentation] and [http://pic.dhe.ibm.com/infocenter/compbg/v121v141/index.jsp?topic=%2Fcom.ibm.xlcpp121.bg.doc%2Fcompiler_ref%2Fmacros_platform.html IBM Blue Gene/Q compiler documentation] (i.e. reliable):
 <table border="1" cellpadding="5" cellspacing="0">
