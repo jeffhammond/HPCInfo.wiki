@@ -145,4 +145,4 @@ From [http://publib.boulder.ibm.com/infocenter/compbgpl/v9v111/index.jsp?topic=/
 <tr><td>__TOS_BGQ__</td><td> Indicates that the target architecture is Blue Gene/Q.</td></tr>
 <tr><td>__VECTOR4DOUBLE__</td><td>Indicates the support of vector data types on Blue Gene/Q.</td></tr>
 </table>
-The <tt>__bg__</tt>, <tt>__bgp__</tt>, and <tt>__bgq__</tt> have been verified on both Blue Gene/P and Blue Gene/Q systems and are the recommended one in this authors opinion.
+The ``__bg__``, ``__bgp__``, and ``__bgq__`` have been verified on both Blue Gene/P and Blue Gene/Q systems and are the recommended one in this authors opinion.
