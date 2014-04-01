@@ -10,6 +10,36 @@ See [Pre-defined C/C++ Compiler Macros](http://sourceforge.net/p/predef/wiki/Hom
 
 With GCC, you can get the predefined macros using <tt>gcc -dM -E - < /dev/null</tt>.
 
+# Compilers
+
+## GCC
+
+Macro|Purpose
+---|---
+``__GNUC__``|Identification
+``__GNUC__``|Version
+``__GNUC_MINOR__``|Revision
+``__GNUC_PATCHLEVEL__``|Patch (introduced in version 3.0)
+---|---
+
+## Clang/LLVM
+
+Macro|Purpose
+---|---
+``__clang__``|Identification
+``__clang_major__``|Version
+``__clang_minor__``|Revision
+``__clang_patchlevel__``|Patch
+---|---
+
+## Intel
+
+## Cray
+
+## IBM
+
+## PGI
+
 # Programming Models
 
 ## MPI
