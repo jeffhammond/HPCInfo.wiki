@@ -1,4 +1,4 @@
-# Installing Autotools
+# Automated Installation
 
 Some people need special versions of autotools (autoconf, automake, libtool) because they work on a code that is obtained from a source repository or for whatever reason does not have configure already.
 
