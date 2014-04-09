@@ -1,12 +1,12 @@
-= Installing Autotools =
+# Installing Autotools
 
 Some people need special versions of autotools (autoconf, automake, libtool) because they work on a code that is obtained from a source repository or for whatever reason does not have configure already.
 
-The default versions of autoconf and automake may not work for all codes, e.g. MPICH.  The following script solves this problem, once you modify <tt>TOP</tt>, of course.
+The default versions of autoconf and automake may not work for all codes, e.g. MPICH and ARMCI-MPI.  The following script solves this problem, once you modify ``TOP``, of course.
 
-'''Important:''' You will need to prepend <tt>$HOME/TOOLS/bin</tt> to <tt>PATH</tt> prior to running this script for it to succeed.
+*Important:* You will need to prepend ``$HOME/TOOLS/bin`` to ``PATH`` prior to running this script for it to succeed.
 
-<pre>
+```
 #!/bin/bash -v
 
 TOP=$HOME/TOOLS
@@ -128,8 +128,8 @@ fi
 cd ${TOP}
 #rm -f autoconf-${AUTOCONF_VERSION}.tar.gz automake-${AUTOMAKE_VERSION}.tar.gz libtool-${LIBTOOL_VERSION}.tar.gz m4-${M4_VERSION}.tar.gz
 #rm -rf autoconf-${AUTOCONF_VERSION} automake-${AUTOMAKE_VERSION} libtool-${LIBTOOL_VERSION} m4-${M4_VERSION}
-</pre>
+```
 
-= Generating an Autotools Build System =
+# Generating an Autotools Build System
 
 * http://mij.oltrelinux.com/devel/autoconf-automake/
