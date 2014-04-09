@@ -126,8 +126,14 @@ else
 fi
 
 cd ${TOP}
-#rm -f autoconf-${AUTOCONF_VERSION}.tar.gz automake-${AUTOMAKE_VERSION}.tar.gz libtool-${LIBTOOL_VERSION}.tar.gz m4-${M4_VERSION}.tar.gz
-#rm -rf autoconf-${AUTOCONF_VERSION} automake-${AUTOMAKE_VERSION} libtool-${LIBTOOL_VERSION} m4-${M4_VERSION}
+#rm -f autoconf-${AUTOCONF_VERSION}.tar.gz
+#rm -f automake-${AUTOMAKE_VERSION}.tar.gz
+#rm -f libtool-${LIBTOOL_VERSION}.tar.gz
+#rm -f m4-${M4_VERSION}.tar.gz
+#rm -rf autoconf-${AUTOCONF_VERSION}
+#rm -rf automake-${AUTOMAKE_VERSION}
+#rm -rf libtool-${LIBTOOL_VERSION}
+#rm -rf m4-${M4_VERSION}
 ```
 
 # Generating an Autotools Build System
