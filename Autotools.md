@@ -4,7 +4,7 @@ Some people need special versions of autotools (autoconf, automake, libtool) bec
 
 The default versions of autoconf and automake may not work for all codes, e.g. MPICH and ARMCI-MPI.  The following script solves this problem, once you modify ``TOP``, of course.
 
-*Important:* You will need to prepend ``$HOME/TOOLS/bin`` to ``PATH`` prior to running this script for it to succeed.
+**Important:** You will need to prepend ``$HOME/TOOLS/bin`` to ``PATH`` prior to running this script for it to succeed.
 
 ```
 #!/bin/bash -v
