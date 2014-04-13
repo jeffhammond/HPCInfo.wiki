@@ -1934,16 +1934,6 @@ See [[Mira MPI Documentation]].
 
 = Implementation Details =
 
-== Blue Gene ==
-
-=== Building from Source ===
-
-See [[MPICH on Blue_Gene/Q]].
-
-=== Implementation Details ===
-
-Some of my presentations for the [https://wiki.alcf.anl.gov/parts/index.php/User:Jhammond#ALCF_Getting_Started_Workshop ALCF Getting Started Workshops] are relevant here.
-
 TODO: Describe eager versus rendezvous protocols...
 
 == MPICH2 ==
