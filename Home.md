@@ -2,6 +2,8 @@ Welcome to the HPCInfo wiki by [Jeff Hammond](http://jeffhammond.github.io/).
 
 I need to move most of the content to http://jeffhammond.github.io/HPCInfo/ and make a proper website but for now we are just cloning https://wiki.alcf.anl.gov/parts/index.php and slowly converting from MediaWiki to Markdown.  I apologize for broken links.  Not all the content can be trivially migrating from the ALCF wiki site.
 
+One can obtain an offline version of this Wiki with ``git clone git@github.com:jeffhammond/HPCInfo.wiki.git HPCInfo.wiki``.
+
 ## Programmer Resources
 
 ### Parallelism
