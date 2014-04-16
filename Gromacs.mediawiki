@@ -1,0 +1,36 @@
+= Overview =
+
+Jeff is only working with the Git master...
+
+<pre>
+git clone git://git.gromacs.org/gromacs.git gromacs.git
+</pre>
+
+Some patches are required (unless marked '''RESOLVED'''): 
+* [[File:0001-fixed-a-typo-unclosed-bracket-that-cause-CMake-to-fa.patch|Patch1]] (fixes [http://redmine.gromacs.org/issues/1280 Issue 1280]) '''RESOLVED'''
+* [[File:0002-fix-CMake-bug-related-to-TestQPX.c-location.patch|Patch2]] (fixes [http://redmine.gromacs.org/issues/1281 Issue 1281]) '''RESOLVED'''
+* [[File:0003-use-more-obvious-name-of-BGQ-compiler-MPI-wrappers.patch|Patch3]] (fixes [http://redmine.gromacs.org/issues/1282 Issue 1282]) '''RESOLVED'''
+* [[File:0004-define-both-C-and-C-compilers-in-BGQ-toolchains-use-.patch|Patch4]] (fixes [http://redmine.gromacs.org/issues/1283 Issue 1283]) '''RESOLVED'''
+* [[File:0005-fix-declaration-that-XLC-rejected.patch|Patch5]] (fixes [http://redmine.gromacs.org/issues/1284 Issue 1284]) '''RESOLVED'''
+
+= Blue Gene/Q =
+
+== Building ==
+
+This is how Jeff builds Gromacs on Blue Gene/Q:
+<pre>
+mkdir build && \
+cd build && \
+cmake .. -DCMAKE_TOOLCHAIN_FILE=BlueGeneQ-static-XL-CXX \
+-DCMAKE_PREFIX_PATH=/soft/libraries/alcf/current/xl/FFTW3
+</pre>
+You '''must''' build in an empty build directory because [[CMake]] is stupid.  Use <tt>rm -rf</tt> in <tt>build</tt> to accomplish this.
+
+== QPX ==
+
+It would be nice to add QPX kernels to Gromacs.
+* http://bugzilla.gromacs.org/issues/1064 has details.
+* [http://www.gromacs.org/Developer_Zone/Programming_Guide/Verlet_SIMD_kernels Implementing support for a new SIMD instruction set]
+* Need to ask for pointers on the nonbonded vector code, which appears to be auto-generated.
+
+'''Update:''' QPX support has recently been introduced in Gromacs.  Peruse the Gromacs developer list for more information.
