@@ -1,5 +1,3 @@
-A Mac is not a supercomputer but I had to sell out and get one so I have to tolerate the development environment.  I have a number of Linux virtual machines via VirtualBox but sometimes I am too lazy to boot up Debian.
-
 ## BLAS and LAPACK
 
 ```LIBS=-framework Accelerate```.  Read ```man Accelerate``` for more information.
