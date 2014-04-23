@@ -22,7 +22,7 @@ brew update && brew install `brew outdated`
 brew install --HEAD llvm35 --with-clang --with-libcxx --rtti
 ```
 
-## Macports =
+## Macports
 
 **I abandoned Macports completely after it switched my ABI to i386 without asking and broke absolutely everything horribly.  Now I use Homebrew instead.**
 
