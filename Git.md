@@ -11,6 +11,7 @@
 * http://stackoverflow.com/questions/661018/pushing-an-existing-git-repository-to-svn
 * http://nuclearsquid.com/writings/git-tricks-tips-workflows/
 * http://tom.preston-werner.com/2009/05/19/the-git-parable.html
+* http://git-scm.com/book/en/Git-Tools-Debugging-with-Git
 
 # Visualization
 
