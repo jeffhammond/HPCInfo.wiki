@@ -1930,7 +1930,7 @@ See http://www.alcf.anl.gov/user-guides/bgp-tuning-mpi-bgp.
 
 == Blue Gene/Q ==
 
-See [[Mira MPI Documentation]].
+See https://www.alcf.anl.gov/user-guides/tuning-mpi-bgq.
 
 = Implementation Details =
 
