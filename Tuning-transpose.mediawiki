@@ -577,7 +577,3 @@ void * safemalloc(int n)
     return ptr;
 }
 </pre>
-
-== Exercise ==
-
-See [https://svn.mcs.anl.gov/repos/a1/trunk/benchmarks/bgp/ https://svn.mcs.anl.gov/repos/a1/trunk/benchmarks/bgp/] and the XL BGP vector intrinsics documentation ([[Media:intrinsics.pdf]]) for an example of double-hummer intrinsics and add them to the vectorized version of matrix transpose.
