@@ -40,6 +40,8 @@ The following has not been tested.
      ProxyCommand $SOME_PATH/connect -S proxy-socks.sc.intel.com %h %p
 ```
 
+You need to download [connect.c](http://foo-projects.org/~sofar/connect.c) and compile it into ```$SOME_PATH```. *This documentation is not an endorsement of this code nor should it be interpreted as a statement that the code is free from security vulnerabilities.  You are absolutely on your own in this respect.*
+
 ## BLAS and LAPACK
 
 ```LIBS=-framework Accelerate```.  Read ```man Accelerate``` for more information.
