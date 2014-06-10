@@ -1,10 +1,10 @@
+## Proxies
+
+
+
 ## BLAS and LAPACK
 
 ```LIBS=-framework Accelerate```.  Read ```man Accelerate``` for more information.
-
-## LLVM
-
-[[LLVM]] is a fantastic compiler toolchain.  That it is the default on Mac is perhaps the only way in which Mac is superior to Linux for development.  Of course, one can use GCC on Mac and LLVM on Linux, so this is not a significant difference.
 
 ## Homebrew
 
