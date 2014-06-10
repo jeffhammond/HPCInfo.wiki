@@ -12,9 +12,9 @@ This is Jeff's TODO list for the MPI Forum, as opposed to any implementation.  F
 
 [https://svn.mpi-forum.org/trac/mpi-forum-web/wiki/MPI3Hybrid Hybrid Working Group]
 
-# RMA and Asynchrony
+# Asynchrony
 
-## RMA Enhancements
+## RMA
 
 * [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/369 RMA <tt>same_disp</tt> key (#369)]
 * [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/396 RMA needs new assertions for passive-target epochs (#396)]
