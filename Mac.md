@@ -37,7 +37,7 @@ The following has not been tested.
 ```
    Host NAME
      Hostname <IP ADDRESS>
-        ProxyCommand $SOME_PATH/connect -S proxy-socks.sc.intel.com %h %p
+     ProxyCommand $SOME_PATH/connect -S proxy-socks.sc.intel.com %h %p
 ```
 
 ## BLAS and LAPACK
