@@ -54,6 +54,12 @@ You need to download [connect.c](http://foo-projects.org/~sofar/connect.c) and c
 brew update && brew install `brew outdated`
 ```
 
+### GCC
+
+```
+brew install gcc49 --enable-fortran
+```
+
 ### LLVM
 
 ```
