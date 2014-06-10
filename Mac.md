@@ -1,6 +1,44 @@
 ## Proxies
 
+This documentation assumes you know what a proxy is and why you need it.
 
+### Proxifier
+
+[Proxifier](http://www.proxifier.com/mac/) is a very nice GUI for proxies that supports rules to selectively apply different proxies for different applications, servers and/or ports.  It is not free (as in beer).
+
+I setup Proxifier for use with Intel's [Endeavor](www.top500.org/system/176908) in Proxifier as follows.
+
+Proxy
+* Address = proxy.jf.intel.com
+* Protocol = SOCKS Version 5
+* Do not set to default.
+
+Rules
+* Name = SSH
+* Applications = ssh
+* Target Hosts = <IP ADDRESS as X.Y.Z.*>
+* Target Ports = NULL (Any)
+* Action = Proxy SOCKS5...
+
+### Netcat
+
+The following works.  Note that Netcat options may not be backwards-compatible, so this may not work forever.
+
+```
+  Host NAME
+    Hostname <IP ADDRESS>
+    ProxyCommand nc -x proxy-us.intel.com:1080 %h %p
+```
+
+### Connect
+
+The following has not been tested.
+
+```
+   Host NAME
+     Hostname <IP ADDRESS>
+        ProxyCommand $SOME_PATH/connect -S proxy-socks.sc.intel.com %h %p
+```
 
 ## BLAS and LAPACK
 
