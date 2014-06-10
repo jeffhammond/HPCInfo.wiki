@@ -12,7 +12,7 @@ This is Jeff's TODO list for the MPI Forum, as opposed to any implementation.  F
 
 [https://svn.mpi-forum.org/trac/mpi-forum-web/wiki/MPI3Hybrid Hybrid Working Group]
 
-# RMA and Other Improvements for Asynchrony
+# RMA and Asynchrony
 
 ## RMA Enhancements
 
