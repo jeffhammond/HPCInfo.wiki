@@ -16,7 +16,7 @@ Proxy
 Rules
 * Name = SSH
 * Applications = ssh
-* Target Hosts = <IP ADDRESS as X.Y.Z.*>
+* Target Hosts = ```<IP ADDRESS as X.Y.Z.*>```
 * Target Ports = NULL (Any)
 * Action = Proxy SOCKS5...
 
