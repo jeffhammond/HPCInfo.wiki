@@ -1,15 +1,15 @@
-= Overview =
+# Overview
 
-* [http://libelemental.org/ Elemental Home Page]
-* [https://github.com/poulson/Elemental Elemental on Github] (for development)
+* [Elemental Home Page](http://libelemental.org/)
+* [Elemental on Github](https://github.com/poulson/Elemental ) (for development)
 
-= Building =
+# Building
 
-== Blue Gene/Q ==
+## Blue Gene/Q
 
-This is how I do a site installation at ALCF:
+This is how I did a site installation at ALCF:
 
-<pre>
+```
 #!/bin/sh +x
 
 export DATE="20121208"
@@ -25,44 +25,30 @@ cd build-xl-essl && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolcha
 cd build-clang-netlib && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/BGQ-Vesta-clang-netlib.cmake -DELEM_EXAMPLES=ON -DELEM_TESTS=ON -DCMAKE_INSTALL_PREFIX=/soft/libraries/unsupported/elemental/${DATE}/llvm/netlib/ && make -j16 && make install && cd ..
 
 cd build-clang-essl && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/BGQ-Vesta-clang-essl.cmake -DELEM_EXAMPLES=ON -DELEM_TESTS=ON -DCMAKE_INSTALL_PREFIX=/soft/libraries/unsupported/elemental/${DATE}/llvm/essl/ && make -j16 && make install && cd ..
-</pre>
+```
 
-Note that my [[CMake]] toolchain files are slightly different than what Jack has in the repo as 00:07, 9 December 2012 (UTC), but I will try to fix that soon.
+## Cray XC30
 
-* [[File:BGQ-xl-netlib.cmake]]
-* [[File:BGQ-xl-essl.cmake]]
-* [[File:BGQ-gnu-netlib.cmake]]
-* [[File:BGQ-gnu-essl.cmake]]
-* [[File:BGQ-clang-netlib.cmake]]
-* [[File:BGQ-clang-essl.cmake]]
+[Edison](http://www.nersc.gov/users/computational-systems/edison/) is the [[Cray]] XC30 at NERSC.
 
-'''TODO'''
+Just use the toolchain file in the repo.
 
-Make builds with <tt>-D CMAKE_BUILD_TYPE=HybridRelease</tt>
+## Mac Laptop
 
-== Cray XC30 ==
-
-[http://www.nersc.gov/users/computational-systems/edison/ Edison] is the [[Cray]] XC30 at NERSC.
-
-<pre>
-</pre>
-
-TODO
-
-== Mac Laptop ==
-
-<pre>
+```
 cmake .. -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_C_COMPILER=mpicc \
 -DCMAKE_Fortran_COMPILER=mpif90 -DMATH_LIBS="-framework Accelerate" \
 -DELEM_EXAMPLES=ON -DELEM_TESTS=ON
-</pre>
+```
 
-= Running Tests =
+I recently contributed a CMake toolchain file for this configuration.
 
-<pre>
+# Running Tests
+
+```
 for h in 1024 2048 4096 8192 16384 32768 ; do qsub -t 15 -n 512 --mode=c32 -O HermitianGenDefiniteEig.h$h.\$jobid --env PAMID_VERBOSE=1 ./HermitianGenDefiniteEig --eigType 1 --range A --height $h --correctness 1 --print 0 --gridHeight 512 ; done
-</pre>
+```
 
-<pre>
+```
 for t in Cholesky HermitianEig HermitianGenDefiniteEig HermitianTridiag LDL LQ LU QR RQ TriangularInverse ; do for h in 8192 ; do qsub -t 15 -n 128 --mode=c32 -O $t.h$h.\$jobid --env PAMID_VERBOSE=1  ./HermitianGenDefiniteEig --eigType 1 --range A --height $h --correctness 1 --print 0 --gridHeight 64 ; done ; done
-</pre>
+```
