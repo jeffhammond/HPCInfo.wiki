@@ -4,7 +4,7 @@ See [http://en.wikipedia.org/wiki/Kahan_summation_algorithm Wikipedia].
 
 = Code =
 
-See https://bitbucket.org/jeffscience/kahan
+See https://github.com/jeffhammond/KahanMPI
 
 == Old ==
 
