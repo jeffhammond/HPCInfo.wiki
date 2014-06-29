@@ -15,7 +15,7 @@ The one-sided remote memory access (RMA) functions in MPI-3 are:
 See https://code.google.com/p/upc-specification/issues/detail?id=7 for details, specifically, [https://upc-specification.googlecode.com/issues/attachment?aid=70150000&name=upc-lib-atomic-ops-draft2.4.pdf&token=nBYlM92UbhBf7iEKALfFE-kLJ3M%3A1366732269476 upc-lib-atomic-ops-draft2.4.pdf]
 
 The following table presents the required support for operations and operand ￼types:
-<table border="1" cellpadding="5" cellspacing="0">
+<table border="1" cellpadding="4" cellspacing="0">
 <tr><th>Operand Type</th><th>Accessors</th><th>Bit-wise Ops</th><th>Numeric Ops</th></tr>
 <tr><td>Integer</td><td>X</td><td>X</td><td>X</td></tr>
 <tr><td>Floating Point</td><td>X</td><td></td><td>X</td></tr>
