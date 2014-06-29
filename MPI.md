@@ -62,31 +62,31 @@ The challenge of interoperability between MPI and [[Main_Page#PGAS_models|PGAS l
 
 One challenge is the mapping between MPI processes, which are not required to be OS processes but are in most implementations, and CAF images, UPC threads or SHMEM processing elements, respectively.  The canonical usage is for a 1-to-1 mapping, although Dinan and coworkers have discussed alternative models for MPI-UPC interoperability in their recent paper (need citation).
 
-# Intermediate MPI =
+# Intermediate MPI
 
 TODO: Subcommunicators...
 
 TODO: Datatypes...
 
-# One-sided MPI =
+# One-sided MPI
 
 See ```mpi/one-sided``` in the repo.
 
-# Active Messages =
+# Active Messages
 
 See ```mpi/active-messages``` in the repo.
 
-# Advanced MPI =
+# Advanced MPI
 
 TODO: Generalized requests...
 
-# MPI and C++ =
+# MPI and C++
 
 https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/340 fixes important issues with the use of C++ datatypes in MPI.
 
 See http://blogs.cisco.com/performance/the-mpi-c-bindings-what-happened-and-why/ and the follow-up for details on what has changed in MPI-3 with respect to C++ support in MPI.
 
-# Performance Considerations =
+# Performance Considerations
 
 ## Asynchronous Progress
 
