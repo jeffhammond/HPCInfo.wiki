@@ -1,7 +1,3 @@
-TODO: Convert from MW to MD.
-
-TODO: Split of all code and put it into the Git repo itself.
-
 # External Resources
 
 ## The MPI Standard
