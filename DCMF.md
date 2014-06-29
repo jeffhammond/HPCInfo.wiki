@@ -1,8 +1,8 @@
-== Documentation ==
+# Documentation
 
 See [http://dcmf.anl-external.org/wiki/index.php/Main_Page the DCMF Wiki] for API documentation
 
-== Examples ==
+# Examples
 
 See ```dcmf``` subdirectory in repo.
 
