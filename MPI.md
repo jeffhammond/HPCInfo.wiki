@@ -48,7 +48,7 @@ The most common usage of OpenMP is fork-join, in which case <tt>MPI_THREAD_FUNNE
 
 If multiple threads make MPI calls, <tt>MPI_THREAD_SERIALIZED</tt> or  <tt>MPI_THREAD_MULTIPLE</tt> is required, the former if the user code implements mutual exclusion between different thread's access to MPI and the latter if the MPI implementation is expected to do this.
 
-### Example code=
+### Example code
 
 This is a simple example that prints out information about MPI, Pthreads and OpenMP used together.
 
