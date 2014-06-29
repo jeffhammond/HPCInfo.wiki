@@ -86,6 +86,36 @@ I forget stuff like this...
 sudo port install mpich +gcc47
 ```
 
+```
+export VERSION=dev
+
+# GCC
+
+export GCC_VERSION=-4.8
+
+../configure CC=gcc${GCC_VERSION} CXX=g++${GCC_VERSION} FC=gfortran${GCC_VERSION} F77=gfortran${GCC_VERSION} --enable-fortran --enable-threads=runtime --enable-g=dbg --with-pm=hydra --prefix=/opt/mpich/$VERSION/gcc/default --enable-wrapper-rpath --enable-static --enable-shared && make install
+
+../configure CC=gcc${GCC_VERSION} CXX=g++${GCC_VERSION} FC=gfortran${GCC_VERSION} F77=gfortran${GCC_VERSION} --enable-fortran --enable-threads=runtime --enable-g=all --with-pm=hydra --prefix=/opt/mpich/$VERSION/gcc/debug --enable-wrapper-rpath --enable-static --enable-shared --enable-nemesis-dbg-localoddeven && make install
+
+../configure CC=gcc${GCC_VERSION} CXX=g++${GCC_VERSION} FC=gfortran${GCC_VERSION} F77=gfortran${GCC_VERSION} --enable-fortran --with-pm=hydra --prefix=/opt/mpich/$VERSION/gcc/fast --enable-static --enable-fast=O3,nochkmsg,notiming,ndebug,nompit --disable-weak-symbols --enable-threads=funneled --enable-wrapper-rpath --enable-static --enable-shared && make install
+
+# LLVM
+
+../configure CC=clang CXX=clang++ FC=false F77=false --disable-fortran --with-pm=hydra --prefix=/opt/mpich/$VERSION/clang/debug --enable-threads=runtime --enable-g=all --enable-wrapper-rpath --enable-static --enable-shared --enable-nemesis-dbg-localoddeven && make install
+
+../configure CC=clang CXX=clang++ FC=false F77=false --disable-fortran --with-pm=hydra --prefix=/opt/mpich/$VERSION/clang/fast --enable-fast=O3,nochkmsg,notiming,ndebug,nompit --disable-weak-symbols --enable-threads=funneled --enable-wrapper-rpath --enable-static --enable-shared && make install
+
+../configure CC=clang CXX=clang++ FC=false F77=false --disable-fortran --with-pm=hydra --prefix=/opt/mpich/$VERSION/clang/default --enable-wrapper-rpath --enable-static --enable-shared && make install
+
+# INTEL
+
+../configure CC=icc CXX=icpc FC=ifort F77=ifort --enable-fortran --enable-threads=runtime --enable-g=dbg --with-pm=hydra --prefix=/opt/mpich/$VERSION/intel/default --enable-wrapper-rpath --enable-static --enable-shared && make install
+
+../configure CC=icc CXX=icpc FC=ifort F77=ifort --enable-fortran --enable-threads=runtime --enable-g=all --with-pm=hydra --prefix=/opt/mpich/$VERSION/intel/debug --enable-wrapper-rpath --enable-static --enable-shared --enable-nemesis-dbg-localoddeven && make install
+
+../configure CC=icc CXX=icpc FC=ifort F77=ifort --enable-fortran --with-pm=hydra --prefix=/opt/mpich/$VERSION/intel/fast --enable-static --enable-fast=O3,nochkmsg,notiming,ndebug,nompit --disable-weak-symbols --enable-threads=funneled --enable-wrapper-rpath --enable-static --enable-shared && make install
+```
+
 ### Octave
 
 Octave requires ARPACK, which defaults to using OpenMPI, but I want to use MPICH for everything.  I also prefer Accelerate to ATLAS, if for no other reason than ATLAS takes forever to build.
