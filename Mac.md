@@ -64,6 +64,8 @@ brew install gcc49 --enable-fortran
 
 ```
 brew install --HEAD llvm35 --with-clang --with-libcxx --rtti
+# works around bug reported already
+brew install --HEAD isl && brew install --HEAD cloog && brew install -v --HEAD llvm35 --with-clang --with-libcxx --with-asan --rtti
 ```
 
 ## Macports
