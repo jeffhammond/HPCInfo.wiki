@@ -62,3 +62,7 @@ CC := powerpc64-bgq-linux-gcc -Wl,-shared -shared
 
 * Home: http://aces.snu.ac.kr/Center_for_Manycore_Programming/SFMalloc.html
 * Source (unofficial): https://github.com/jeffhammond/sfmalloc is my personal fork
+
+== DMalloc ==
+
+* Home: http://dmalloc.com/
