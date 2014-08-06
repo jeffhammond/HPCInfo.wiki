@@ -45,10 +45,15 @@ I recently contributed a CMake toolchain file for this configuration.
 
 Intel 15 toolchain:
 ```
-rm -rf * ; cmake .. -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpicxx \
--DCMAKE_Fortran_COMPILER=mpif90 -DMATH_LIBS="-mkl" \
--DCXX_FLAGS="-O3 -qopenmp -xHOST" -DCMAKE_BUILD_TYPE=HybridRelease \
--DCMAKE_INSTALL_PREFIX=$HOME/Work/Elemental/install-intel15
+rm -rf * ; cmake .. -DCMAKE_C_COMPILER=/opt/mpich/dev/intel/default/bin/mpicc \
+-DCMAKE_CXX_COMPILER=/opt/mpich/dev/intel/default/bin/mpicxx \
+-DCMAKE_Fortran_COMPILER=/opt/mpich/dev/intel/default/bin/mpif90 \
+-DMPI_C_COMPILER=/opt/mpich/dev/intel/default/bin/mpicc \
+-DMPI_CXX_COMPILER=/opt/mpich/dev/intel/default/bin/mpicxx \
+-DMPI_Fortran_COMPILER=/opt/mpich/dev/intel/default/bin/mpif90 \
+-DMATH_LIBS="-mkl" -DCMAKE_BUILD_TYPE=HybridRelease \
+-DCXX_FLAGS="-O3 -qopenmp -xHOST" \
+-DCMAKE_INSTALL_PREFIX=$HOME/Work/Elemental/install-intel15 && make && make install
 ```
 Note that the Intel build of MPI must be first (from the left) in ```PATH``` otherwise CMake is stupid and refuses to abide by the wrappers (assuming they are prepended with the absolute path), hence detects the wrong libraries.
 
