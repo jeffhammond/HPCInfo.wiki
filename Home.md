@@ -14,7 +14,9 @@ Parallelism is easier to find than most people think.  While [[Data Parallelism]
 
 ### Performance Tuning
 
-[[Tuning Transpose]] is a tutorial I've used in ALCF workshops in the past.
+https://github.com/jeffhammond/HPCInfo/tree/master/tuning/transpose is a tutorial I've used in ALCF workshops in the past.
+
+http://apfel.mathematik.uni-ulm.de/~lehn/sghpc/gemm/index.html
 
 ### External Links
 
