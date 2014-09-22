@@ -43,7 +43,7 @@ http://apfel.mathematik.uni-ulm.de/~lehn/sghpc/gemm/index.html
 
 [[MPQC]] is a massively parallel quantum chemistry code that uses portable software (MPI and Pthreads) and supports a limited range of methods (DFT and MP2).  MPQC also supports explicitly correlated ("R12") methods.
 
-[[Dalton]] is a legacy quantum chemistry code that has rich functionality for molecular properties.  It runs reasonably well on [[Blue Gene]] systems.
+[[Dalton]] is a legacy quantum chemistry code that has rich functionality for molecular properties.
 
 [[LAMMPS]] is a widely-used, general purpose molecular dynamics code that runs on supercomputers.
 
