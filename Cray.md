@@ -132,13 +132,13 @@ NID (HEX) NODENAME TYPE STATUS MODE
 
 Not from the logins, but inside of a job (including an interactive one), one can get the aforementioned information from the following files:
 ```
-jhammond@nid00265:/global/u1/j/jhammond/OSPRI/trunk/tests/devices/dmapp> ls /proc/cray_xt/
+jhammond@nid00265:> ls /proc/cray_xt/
 cname  nid
-jhammond@nid00265:/global/u1/j/jhammond/OSPRI/trunk/tests/devices/dmapp> ls /proc/cray_xt/cname 
+jhammond@nid00265:> ls /proc/cray_xt/cname 
 /proc/cray_xt/cname
-jhammond@nid00265:/global/u1/j/jhammond/OSPRI/trunk/tests/devices/dmapp> more /proc/cray_xt/cname 
+jhammond@nid00265:> more /proc/cray_xt/cname 
 c1-0c1s2n1
-jhammond@nid00265:/global/u1/j/jhammond/OSPRI/trunk/tests/devices/dmapp> more /proc/cray_xt/nid 
+jhammond@nid00265:> more /proc/cray_xt/nid 
 265
 ```
 
