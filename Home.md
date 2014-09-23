@@ -95,7 +95,7 @@ See [[PGAS]] for an overview.  Note that I conflate PGAS with one-sided despite 
 
 #### Library-Based Models
 
-[[Pthreads]] is common for systems programming and for codes like MADNESS and MPQC that require a more dynamic threading model than [[OpenMP]] provides.  Using Pthreads from C and C++ is straightforward but not so much from other languages (e.g. Fortran).
+[Pthreads](https://github.com/jeffhammond/HPCInfo/tree/master/posix/threads) is common for systems programming and for codes like MADNESS and MPQC that require a more dynamic threading model than [[OpenMP]] provides.  Using Pthreads from C and C++ is straightforward but not so much from other languages (e.g. Fortran).
 
 Intel Thread Building Blocks (TBB), provides dynamic and static parallelism for C++, along with a number of helpful utility features, such as multidimensional iterators.  TBB is available as OSS from Intel and it is quite portable and runs on a number of non-x86 platforms, including Blue Gene systems.
 
