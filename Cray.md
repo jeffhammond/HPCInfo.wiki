@@ -6,9 +6,9 @@ The Cray XT series used the Seastar interconnect and Portals 3 network API, whic
 
 ### Papers
 
-* [http://dx.doi.org/10.1145/1362622.1362675 Cray XT4: an early evaluation for petascale scientific simulation]
-* [http://research.google.com/pubs/archive/36896.pdf The Cray XT4 and Seastar 3-D Torus Interconnect]
-* [http://www.nccs.gov/wp-content/uploads/2010/01/Bland-Jaguar-Paper.pdf Jaguar: The World’s Most Powerful Computer]
+* [Cray XT4: an early evaluation for petascale scientific simulation](http://dx.doi.org/10.1145/1362622.1362675)
+* [The Cray XT4 and Seastar 3-D Torus Interconnect](http://research.google.com/pubs/archive/36896.pdf)
+* [Jaguar: The World’s Most Powerful Computer](http://www.nccs.gov/wp-content/uploads/2010/01/Bland-Jaguar-Paper.pdf)
 
 ## XE
 
@@ -19,11 +19,11 @@ Gemini connects directly to the CPUs via HyperTransport, which limits the CPU so
 ### Papers
 
 * [[Media:Gemini-whitepaper.pdf | The Gemini Network]]
-* [http://dx.doi.org/10.1109/HOTI.2010.23 The Gemini System Interconnect]
-* [http://dx.doi.org/10.1109/IPDPS.2011.342 Investigating the Impact of the Cielo Cray XE6 Architecture on Scientific Application Codes]
-* [http://doi.acm.org/10.1145/2088457.2088467 A preliminary evaluation of the hardware acceleration of the cray gemini interconnect for PGAS languages and comparison with MPI]
-* [http://dx.doi.org/10.1109/IPDPS.2012.127 A uGNI-based Asynchronous Message-driven Runtime System for Cray Supercomputers with Gemini Interconnect]
-* [https://cug.org/5-publications/proceedings_attendee_lists/CUG10CD/pages/1-program/final_program/CUG10_Proceedings/pages/authors/01-5Monday/03B-tenBruggencate-Paper-2.pdf DMAPP - An API for One-sided Program Models on Baker Systems]
+* [The Gemini System Interconnect](http://dx.doi.org/10.1109/HOTI.2010.23)
+* [Investigating the Impact of the Cielo Cray XE6 Architecture on Scientific Application Codes](http://dx.doi.org/10.1109/IPDPS.2011.342)
+* [A preliminary evaluation of the hardware acceleration of the cray gemini interconnect for PGAS languages and comparison with MPI](http://doi.acm.org/10.1145/2088457.2088467)
+* [A uGNI-based Asynchronous Message-driven Runtime System for Cray Supercomputers with Gemini Interconnect](http://dx.doi.org/10.1109/IPDPS.2012.127)
+* [DMAPP - An API for One-sided Program Models on Baker Systems](https://cug.org/5-publications/proceedings_attendee_lists/CUG10CD/pages/1-program/final_program/CUG10_Proceedings/pages/authors/01-5Monday/03B-tenBruggencate-Paper-2.pdf)
 
 ### Random Notes
 
@@ -61,10 +61,10 @@ NERSC [http://www.nersc.gov/users/computational-systems/edison/ Edison] and CSCS
 
 ### Papers and Slides
 
-* [http://conferences.computer.org/sc/2012/papers/1000a079.pdf Cray Cascade: a Scalable HPC System based on a Dragonfly Network]
-* [http://www.hoti.org/hoti20/slides/Bob_Alverson.pdf Cray High Speed Networking]
-* [https://www.nersc.gov/assets/Uploads/CrayXC30Networking.pdf Cray XC Series Network]
-* [http://www.nersc.gov/users/NUG/annual-meetings/2013/nug-2013-training-edison/ NERSC Edison information]
+* [Cray Cascade: a Scalable HPC System based on a Dragonfly Network](http://conferences.computer.org/sc/2012/papers/1000a079.pdf)
+* [Cray High Speed Networking](http://www.hoti.org/hoti20/slides/Bob_Alverson.pdf)
+* [Cray XC Series Network](https://www.nersc.gov/assets/Uploads/CrayXC30Networking.pdf)
+* [NERSC Edison information](http://www.nersc.gov/users/NUG/annual-meetings/2013/nug-2013-training-edison/)
 
 ### Topology
 
