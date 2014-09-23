@@ -14,7 +14,6 @@ The Cray XE series introduced the Gemini interconnect, which has much better sup
 
 Gemini connects directly to the CPUs via HyperTransport, which limits the CPU sockets to those produced by AMD.
 
-* [[Media:Gemini-whitepaper.pdf | The Gemini Network]]
 * [The Gemini System Interconnect](http://dx.doi.org/10.1109/HOTI.2010.23)
 * [Investigating the Impact of the Cielo Cray XE6 Architecture on Scientific Application Codes](http://dx.doi.org/10.1109/IPDPS.2011.342)
 * [A preliminary evaluation of the hardware acceleration of the cray gemini interconnect for PGAS languages and comparison with MPI](http://doi.acm.org/10.1145/2088457.2088467)
