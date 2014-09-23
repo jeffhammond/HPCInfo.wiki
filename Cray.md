@@ -1,22 +1,18 @@
 # Systems
 
-## XT
+## Cray Red Storm and XT (SeaStar interconnect)
 
 The Cray XT series used the Seastar interconnect and Portals 3 network API, which were designed in collaboration with Sandia National Laboratory to be efficient for [[MPI]] programs.  Seastar connects directly to the CPUs via HyperTransport, which limits the CPU sockets to those produced by AMD.
-
-### Papers
 
 * [Cray XT4: an early evaluation for petascale scientific simulation](http://dx.doi.org/10.1145/1362622.1362675)
 * [The Cray XT4 and Seastar 3-D Torus Interconnect](http://research.google.com/pubs/archive/36896.pdf)
 * [Jaguar: The World’s Most Powerful Computer](http://www.nccs.gov/wp-content/uploads/2010/01/Bland-Jaguar-Paper.pdf)
 
-## XE
+## Cray XE (Gemini interconnect)
 
 The Cray XE series introduced the Gemini interconnect, which has much better support for one-sided programming models, including [[SHMEM]], [[UPC]] and [[CAF]], using the [[DMAPP]] API.  [[MPI]] performance improved substantially in the area of messaging-rate despite the lack of hardware-assisted mapping.
 
 Gemini connects directly to the CPUs via HyperTransport, which limits the CPU sockets to those produced by AMD.
-
-### Papers
 
 * [[Media:Gemini-whitepaper.pdf | The Gemini Network]]
 * [The Gemini System Interconnect](http://dx.doi.org/10.1109/HOTI.2010.23)
@@ -45,21 +41,17 @@ How to build Global Arrays ('''OLD'''):
 make TARGET#LINUX64 ARMCI_NETWORK#LIBONESIDED USE_MPI#y LIBMPI#"" LARGE_FILES#y HAS_BLAS#y LIBNUMATOOLKIT_DIR#`pwd`/cray/libnumatoolkit LIBONESIDED_DIR#`pwd`/cray/libonesided FC#ftn _FC#pgf90 COPT#'-O0 -g'
 ```
 
-## XK
+## Cray XK (Gemini interconnect)
 
 The Cray XK series is similar to the Cray XE except for the presence of GPUs.  It is the first CPU-GPU architecture from Cray.
 
-### Papers
-
 * [http://www.sciencedirect.com/science/article/pii/S187705091200141X An Evaluation of Molecular Dynamics Performance on the Hybrid Cray XK6 Supercomputer]
 
-## XC
+## Cray XC (Aries interconnect)
 
 The Cray XC series is the implementation of the DARPA-funded [http://www.cray.com/Programs/Cascade.aspx Cascade] architecture, which includes the Cray Aries interconnect.  Unlike the Seastar and Gemini networks, which had a 3D torus topology, the Aries network is a Dragonly topology.  Additionally, Aries talks to the CPU via PCI, which permits both AMD and Intel CPUs, although all known installations are Intel-based.
 
 NERSC [http://www.nersc.gov/users/computational-systems/edison/ Edison] and CSCS [http://www.cscs.ch/fileadmin/user_upload/customers/CSCS_Application_Data/Events/USER_DAY/UD_20-21_Sep_2012/UserDay2012Stringfellow.pdf Piz Daint] are two of the first XC machines.
-
-### Papers and Slides
 
 * [Cray Cascade: a Scalable HPC System based on a Dragonfly Network](http://conferences.computer.org/sc/2012/papers/1000a079.pdf)
 * [Cray High Speed Networking](http://www.hoti.org/hoti20/slides/Bob_Alverson.pdf)
