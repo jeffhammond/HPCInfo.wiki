@@ -7,6 +7,7 @@ DMAPP documentation:
 * Version 4101 - [http://docs.cray.com/books/S-2446-4101/S-2446-4101.pdf PDF] [http://docs.cray.com/cgi-bin/craydoc.cgi?mode=View;id=S-2446-4101 HTML]
 * Version 5002 - [http://docs.cray.com/books/S-2446-5002/S-2446-5002.pdf PDF] [http://docs.cray.com/cgi-bin/craydoc.cgi?mode=View;id=S-2446-5002 HTML]
 * Version 51 - [http://docs.cray.com/books/S-2446-51/S-2446-51.pdf PDF] [http://docs.cray.com/cgi-bin/craydoc.cgi?mode=View;id=S-2446-51 HTML]
+* Version 52 - [http://docs.cray.com/books/S-2446-51/S-2446-52.pdf PDF] [http://docs.cray.com/cgi-bin/craydoc.cgi?mode=View;id=S-2446-52 HTML]
 
 # Example Code
 
