@@ -50,7 +50,7 @@ The Cray XK series is similar to the Cray XE except for the presence of GPUs.  I
 
 The Cray XC series is the implementation of the DARPA-funded [http://www.cray.com/Programs/Cascade.aspx Cascade] architecture, which includes the Cray Aries interconnect.  Unlike the Seastar and Gemini networks, which had a 3D torus topology, the Aries network is a Dragonly topology.  Additionally, Aries talks to the CPU via PCI, which permits both AMD and Intel CPUs, although all known installations are Intel-based.
 
-NERSC [http://www.nersc.gov/users/computational-systems/edison/ Edison] and CSCS [http://www.cscs.ch/fileadmin/user_upload/customers/CSCS_Application_Data/Events/USER_DAY/UD_20-21_Sep_2012/UserDay2012Stringfellow.pdf Piz Daint] are two of the first XC machines.
+NERSC [Edison](http://www.nersc.gov/users/computational-systems/edison/) and CSCS [Piz Daint] (http://www.cscs.ch/fileadmin/user_upload/customers/CSCS_Application_Data/Events/USER_DAY/UD_20-21_Sep_2012/UserDay2012Stringfellow.pdf) are two of the first XC machines.
 
 * [Cray Cascade: a Scalable HPC System based on a Dragonfly Network](http://conferences.computer.org/sc/2012/papers/1000a079.pdf)
 * [Cray High Speed Networking](http://www.hoti.org/hoti20/slides/Bob_Alverson.pdf)
