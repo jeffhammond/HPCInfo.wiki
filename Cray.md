@@ -23,22 +23,17 @@ Gemini connects directly to the CPUs via HyperTransport, which limits the CPU so
 ### Random Notes
 
 Modules I need to load:
-* module load moab torque rca pmi cce PrgEnv-pgi ugni xtpe-mc12 xtpe-network-gemini
+* ```module load moab torque rca pmi cce PrgEnv-pgi ugni xtpe-mc12 xtpe-network-gemini```
 
 Topology information (from Abhinav Bhatele):
-* xtnodestat
-* xtprocadmin
-* mysql -h sdb -B --disable-column-names -D XTAdmin -e 'select processor_id,x_coord,y_coord,z_coord from processor where processor_type#'\''compute'\'' and processor_status#'\''up'\'''
+* ```xtnodestat```
+* ```xtprocadmin```
+* ```mysql -h sdb -B --disable-column-names -D XTAdmin -e 'select processor_id,x_coord,y_coord,z_coord from processor where processor_type='\''compute'\'' and processor_status#'\''up'\'''```
 
 Places to look for useful system headers:
 * /opt/cray/pmi/default/include
 * /opt/cray/rca/default/include
 * /opt/cray-hss-devel/default/include/rsms/
-
-How to build Global Arrays ('''OLD'''):
-```
-make TARGET#LINUX64 ARMCI_NETWORK#LIBONESIDED USE_MPI#y LIBMPI#"" LARGE_FILES#y HAS_BLAS#y LIBNUMATOOLKIT_DIR#`pwd`/cray/libnumatoolkit LIBONESIDED_DIR#`pwd`/cray/libonesided FC#ftn _FC#pgf90 COPT#'-O0 -g'
-```
 
 ## Cray XK (Gemini interconnect)
 
@@ -162,5 +157,5 @@ See ```cray.c``` in the repo for older info.
 Running ```make check``` interactively sometimes requires shell commands that aren't loaded by default in the stripped-down Cray Linux Environment.  The following option resolves this.
 
 ```
-export CRAY_ROOTFS#DSL
+export CRAY_ROOTFS=DSL
 ```
