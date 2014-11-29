@@ -31,9 +31,9 @@ Topology information (from Abhinav Bhatele):
 * ```mysql -h sdb -B --disable-column-names -D XTAdmin -e 'select processor_id,x_coord,y_coord,z_coord from processor where processor_type='\''compute'\'' and processor_status#'\''up'\'''```
 
 Places to look for useful system headers:
-* /opt/cray/pmi/default/include
-* /opt/cray/rca/default/include
-* /opt/cray-hss-devel/default/include/rsms/
+* ```/opt/cray/pmi/default/include```
+* ```/opt/cray/rca/default/include```
+* ```/opt/cray-hss-devel/default/include/rsms/```
 
 ## Cray XK (Gemini interconnect)
 
