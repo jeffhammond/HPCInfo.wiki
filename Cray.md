@@ -150,7 +150,7 @@ See [[DMAPP]].  This API is available on the Cray XE, XK and XC architectures, b
 
 ## Topology
 
-See ```cray.c``` in the repo for older info.
+See (topology/cray.c) in the repo for older info.
 
 ## More Linux on the Compute Nodes
 
