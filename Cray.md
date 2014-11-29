@@ -39,7 +39,7 @@ Places to look for useful system headers:
 
 The Cray XK series is similar to the Cray XE except for the presence of GPUs.  It is the first CPU-GPU architecture from Cray.
 
-* [http://www.sciencedirect.com/science/article/pii/S187705091200141X An Evaluation of Molecular Dynamics Performance on the Hybrid Cray XK6 Supercomputer]
+* [An Evaluation of Molecular Dynamics Performance on the Hybrid Cray XK6 Supercomputer](http://www.sciencedirect.com/science/article/pii/S187705091200141X)
 
 ## Cray XC (Aries interconnect)
 
