@@ -138,7 +138,7 @@ jhammond@nid00265:> more /proc/cray_xt/nid
 
 #### XC Topology
 
-See ```xctopo.h```, ```xctopo.c``` and ```test.c``` in the repo.
+See [xctopo.h](topology/xctopo.h), [xctopo.c](topology/xctopo.c), and [test.c](topology/test.c)
 
 # System Software
 
