@@ -1,5 +1,0 @@
-Eventually, I'll try to explain PGAS here.
-
-= Implementations =
-
-See [[SHMEM]], [[GA/ARMCI]], [[UPC]] and [[CAF]].
