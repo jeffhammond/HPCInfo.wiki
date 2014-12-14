@@ -57,7 +57,7 @@ brew update && brew install `brew outdated`
 ### GCC
 
 ```
-brew install gcc49 --enable-fortran
+brew install gcc49 --enable-fortran --without-multilib
 ```
 
 ### LLVM
