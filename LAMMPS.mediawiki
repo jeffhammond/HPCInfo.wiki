@@ -1,6 +1,6 @@
 = Ensembles =
 
-An efficient of implement of ensemble jobs using the LAMMPS library interface, including support for parallel [http://www.plumed-code.org/ PLUMED] jobs, was developed by Luke Westby, Mladen Rasic, [https://www.alcf.anl.gov/staff-directory/adrian-lange Adrian Lange] and [[User:Jhammond|Jeff Hammond]] beginning in the summer of 2012.  Adrian is primarily responsible for development at this point.
+An efficient of implement of ensemble jobs using the LAMMPS library interface, including support for parallel [http://www.plumed-code.org/ PLUMED] jobs, was developed by Luke Westby, Mladen Rasic, Adrian Lange and [http://jeffhammond.github.io/ Jeff Hammond] beginning in the summer of 2012.  Adrian was the most recent development of this project, but it is no longer maintained.
 
 The Voth group made effective use of LAMMPS Ensembles for complex simulations, as described [http://www.alcf.anl.gov/sites/www.alcf.anl.gov/files/multiscalemolsimesptechreportwrapped.pdf here].
 
