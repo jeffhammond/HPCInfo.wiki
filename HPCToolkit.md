@@ -29,8 +29,6 @@ tee $IN.out
 
 After the job is executed:
 ```
-/opt/hpctoolkit/bin/hpcprof \
--I ~/Work/NWCHEM/trunk/src/'*' \
--S ./nwchem.hpcstruct \
-./hpctoolkit-nwchem-measurements
+/opt/hpctoolkit/bin/hpcprof -I ~/Work/NWCHEM/trunk/src/'*' \
+-S ~/Work/NWCHEM/trunk/bin/LINUX64/nwchem.hpcstruct ./hpctoolkit-nwchem-measurements
 ```
