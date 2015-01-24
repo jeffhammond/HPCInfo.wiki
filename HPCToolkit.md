@@ -23,10 +23,14 @@ After the binary exists:
 Running the job:
 ```
 /opt/mpich/dev/intel/default/bin/mpiexec -n 36 -env OMP_NUM_THREADS 1 \
-/opt/hpctoolkit/bin/hpcrun ~/Work/NWCHEM/trunk/bin/LINUX64/nwchem $IN.nw | tee $IN.out
+/opt/hpctoolkit/bin/hpcrun ~/Work/NWCHEM/trunk/bin/LINUX64/nwchem $IN.nw | \
+tee $IN.out
 ```
 
 After the job is executed:
 ```
-/opt/hpctoolkit/bin/hpcprof -I ~/Work/NWCHEM/trunk/src/'*' -S ./nwchem.hpcstruct ./hpctoolkit-nwchem-measurements
+/opt/hpctoolkit/bin/hpcprof \
+-I ~/Work/NWCHEM/trunk/src/'*' \
+-S ./nwchem.hpcstruct \
+./hpctoolkit-nwchem-measurements
 ```
