@@ -1,4 +1,4 @@
-Monster
+http://hpctoolkit.org/man/hpctoolkit.html
 
 # Building HPCToolkit
 ```
@@ -13,7 +13,7 @@ MPIF77=/opt/mpich/dev/gcc/default/bin/mpifort \
 
 The option `--enable-mpi-wrapper` breaks the build for a trivial reason that I do not care to address right now.
 
-# Instrumenting and Profiling
+# Instrumenting and Profiling NWChem
 
 After the binary exists:
 ```
