@@ -17,19 +17,19 @@ The option `--enable-mpi-wrapper` breaks the build for a trivial reason that I d
 
 After the binary exists:
 ```
-/opt/hpctoolkit/bin/hpcstruct ~/Work/NWCHEM/trunk/bin/LINUX64/nwchem
+/opt/hpctoolkit/bin/hpcstruct $NWCHEM_TOP/bin/LINUX64/nwchem
 ```
 
 Running the job:
 ```
 /opt/mpich/dev/intel/default/bin/mpiexec -n 36 -env OMP_NUM_THREADS 1 \
-/opt/hpctoolkit/bin/hpcrun ~/Work/NWCHEM/trunk/bin/LINUX64/nwchem $IN.nw | \
+/opt/hpctoolkit/bin/hpcrun $NWCHEM_TOP/bin/LINUX64/nwchem $IN.nw | \
 tee $IN.out
 ```
 
 After the job is executed:
 ```
-/opt/hpctoolkit/bin/hpcprof -I ~/Work/NWCHEM/trunk/src/'*' \
--S ~/Work/NWCHEM/trunk/bin/LINUX64/nwchem.hpcstruct \
+/opt/hpctoolkit/bin/hpcprof -I $NWCHEM_TOP/src/'*' \
+-S $NWCHEM_TOP/bin/LINUX64/nwchem.hpcstruct \
 ./hpctoolkit-nwchem-measurements
 ```
