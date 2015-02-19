@@ -146,7 +146,7 @@ Cray provides an excellent implementation of the [[SHMEM]] runtime as well as op
 
 ## DMAPP
 
-See [[DMAPP]].  This API is available on the Cray XE, XK and XC architectures, but not the XT architecture.
+See [DMAPP](https://github.com/jeffhammond/HPCInfo/blob/master/dmapp).  This API is available on the Cray XE, XK and XC architectures, but not the XT architecture.
 
 ## Topology
 
