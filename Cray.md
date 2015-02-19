@@ -2,7 +2,7 @@
 
 ## Cray Red Storm and XT (SeaStar interconnect)
 
-The Cray XT series used the Seastar interconnect and Portals 3 network API, which were designed in collaboration with Sandia National Laboratory to be efficient for [MPI](https://github.com/jeffhammond/HPCInfo/blob/master/mpi/README.md) programs.  Seastar connects directly to the CPUs via HyperTransport, which limits the CPU sockets to those produced by AMD.
+The Cray XT series used the Seastar interconnect and Portals 3 network API, which were designed in collaboration with Sandia National Laboratory to be efficient for [MPI](https://github.com/jeffhammond/HPCInfo/blob/master/mpi) programs.  Seastar connects directly to the CPUs via HyperTransport, which limits the CPU sockets to those produced by AMD.
 
 * [Cray XT4: an early evaluation for petascale scientific simulation](http://dx.doi.org/10.1145/1362622.1362675)
 * [The Cray XT4 and Seastar 3-D Torus Interconnect](http://research.google.com/pubs/archive/36896.pdf)
@@ -10,7 +10,7 @@ The Cray XT series used the Seastar interconnect and Portals 3 network API, whic
 
 ## Cray XE (Gemini interconnect)
 
-The Cray XE series introduced the Gemini interconnect, which has much better support for one-sided programming models, including [[SHMEM]], [[UPC]] and [[CAF]], using the [[DMAPP]] API.  [[MPI]] performance improved substantially in the area of messaging-rate despite the lack of hardware-assisted mapping.
+The Cray XE series introduced the Gemini interconnect, which has much better support for one-sided programming models, including [SHMEM](https://github.com/jeffhammond/HPCInfo/blob/master/shmem), [UPC](https://github.com/jeffhammond/HPCInfo/blob/master/upc) and [CAF](https://github.com/jeffhammond/HPCInfo/blob/master/coarray-f), using the [DMAPP](https://github.com/jeffhammond/HPCInfo/blob/master/dmapp) API.  [MPI]((https://github.com/jeffhammond/HPCInfo/blob/master/mpi) performance improved substantially in the area of messaging-rate despite the lack of hardware-assisted mapping.
 
 Gemini connects directly to the CPUs via HyperTransport, which limits the CPU sockets to those produced by AMD.
 
