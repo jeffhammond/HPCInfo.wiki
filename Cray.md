@@ -2,7 +2,7 @@
 
 ## Cray Red Storm and XT (SeaStar interconnect)
 
-The Cray XT series used the Seastar interconnect and Portals 3 network API, which were designed in collaboration with Sandia National Laboratory to be efficient for [[MPI]] programs.  Seastar connects directly to the CPUs via HyperTransport, which limits the CPU sockets to those produced by AMD.
+The Cray XT series used the Seastar interconnect and Portals 3 network API, which were designed in collaboration with Sandia National Laboratory to be efficient for [MPI](https://github.com/jeffhammond/HPCInfo/blob/master/mpi/README.md) programs.  Seastar connects directly to the CPUs via HyperTransport, which limits the CPU sockets to those produced by AMD.
 
 * [Cray XT4: an early evaluation for petascale scientific simulation](http://dx.doi.org/10.1145/1362622.1362675)
 * [The Cray XT4 and Seastar 3-D Torus Interconnect](http://research.google.com/pubs/archive/36896.pdf)
