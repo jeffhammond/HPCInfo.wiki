@@ -230,11 +230,9 @@ Now, performance is maintained:
 [[http://www.cs.utexas.edu/users/rvdg/HowToOptimizeGemm/Graphs/compare_MMult-4x4-11_MMult-4x4-13.png|{{http://www.cs.utexas.edu/users/rvdg/HowToOptimizeGemm/Graphs/compare_MMult-4x4-11_MMult-4x4-13.png||width=40%}}]]
 
  * Finally, we pack the block of B so that we march through it contiguously.
-
   * [[HowToOptimizeGemm/Optimization_4x4_14/|Optimization (4x4) 14]]
-
   * [[HowToOptimizeGemm/Optimization_4x4_15/|Optimization (4x4) 15]]
   
 We now attain 90% of the turbo boost peak of the processor!
  
-  [[http://www.cs.utexas.edu/users/rvdg/HowToOptimizeGemm/Graphs/compare_MMult0_MMult-4x4-15.png|{{http://www.cs.utexas.edu/users/rvdg/HowToOptimizeGemm/Graphs/compare_MMult0_MMult-4x4-15.png||width=40%}}]][[http://www.cs.utexas.edu/users/rvdg/HowToOptimizeGemm/Graphs/compare_MMult-4x4-13_MMult-4x4-15.png|{{http://www.cs.utexas.edu/users/rvdg/HowToOptimizeGemm/Graphs/compare_MMult-4x4-13_MMult-4x4-15.png||width=40%}}]]
+  [[http://www.cs.utexas.edu/users/rvdg/HowToOptimizeGemm/Graphs/compare_MMult0_MMult-4x4-15.png {{http://www.cs.utexas.edu/users/rvdg/HowToOptimizeGemm/Graphs/compare_MMult0_MMult-4x4-15.png||width=40%}}]][[http://www.cs.utexas.edu/users/rvdg/HowToOptimizeGemm/Graphs/compare_MMult-4x4-13_MMult-4x4-15.png|{{http://www.cs.utexas.edu/users/rvdg/HowToOptimizeGemm/Graphs/compare_MMult-4x4-13_MMult-4x4-15.png||width=40%}}]]
