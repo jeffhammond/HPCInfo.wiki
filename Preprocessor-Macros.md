@@ -101,13 +101,17 @@ Macro|Purpose
 
 # Operating Systems
 
+Some of these were obtained from the site linked above and are assumed to be correct.
+
 OS|Macro|Details
 ---|---|---
 Linux|``__linux__ ``|
 Mac OSX|``__APPLE__ ``| This may not be the _best_ way to do this since this macro may be defined in other operating systems produced by Apple.
 BSD|``__FreeBSD__ ``, ``__NetBSD__ ``, ``__OpenBSD__ ``, ``__bsdi__ ``, ``__DragonFly__ ``|Unverified.
-AIX|``_AIX``| Unverified.
+AIX|``_AIX``| Unverified due to lack of system access.
 Blue Gene CNK|``__bg__``| See below for details.
+
+TODO: Test for POSIX support?
 
 # Architectures
 
