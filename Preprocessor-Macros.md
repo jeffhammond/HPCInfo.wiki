@@ -99,6 +99,16 @@ Macro|Purpose
 ``OMPI_MINOR_VERSION ``|OpenMPI Revision
 ``OMPI_RELEASE_VERSION ``|OpenMPI Patch Level
 
+# Operating Systems
+
+OS|Macro|Details
+---|---|---
+Linux|``__linux__ ``|
+Mac OSX|``__APPLE__ ``| This may not be the _best_ way to do this since this macro may be defined in other operating systems produced by Apple.
+BSD|``__FreeBSD__ ``, ``__NetBSD__ ``, ``__OpenBSD__ ``, ``__bsdi__ ``, ``__DragonFly__ ``|Unverified.
+AIX|``_AIX``| Unverified.
+Blue Gene CNK|``__bg__``| See below for details.
+
 # Architectures
 
 ## Cray
