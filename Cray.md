@@ -138,11 +138,11 @@ jhammond@nid00265:> more /proc/cray_xt/nid
 
 #### XC Topology
 
-See [xctopo.h](topology/xctopo.h), [xctopo.c](topology/xctopo.c), and [test.c](topology/test.c)
+See [xctopo.h](https://github.com/jeffhammond/HPCInfo/blob/master/topology/xctopo.h), [xctopo.c](https://github.com/jeffhammond/HPCInfo/blob/master/topology/xctopo.c), and [test.c](https://github.com/jeffhammond/HPCInfo/blob/master/topology/test.c)
 
 # System Software
 
-Cray provides an excellent implementation of the [[SHMEM]] runtime as well as optimized [[UPC]] and [[CAF]] compilers on all of their systems.
+Cray provides an excellent implementation of the [SHMEM](https://github.com/jeffhammond/HPCInfo/blob/master/shmem/README.md) runtime as well as optimized [UPC](https://github.com/jeffhammond/HPCInfo/blob/master/upc/README.md) and [CAF](https://github.com/jeffhammond/HPCInfo/blob/master/coarray-f/README.md) compilers on all of their systems.
 
 ## DMAPP
 
@@ -150,7 +150,7 @@ See [DMAPP](https://github.com/jeffhammond/HPCInfo/blob/master/dmapp).  This API
 
 ## Topology
 
-See [cray.c](topology/cray.c) in the repo for older info.
+See [cray.c](https://github.com/jeffhammond/HPCInfo/blob/master/topology/cray.c) in the repo for older info.
 
 ## More Linux on the Compute Nodes
 
