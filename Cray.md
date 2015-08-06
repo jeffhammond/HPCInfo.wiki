@@ -148,6 +148,8 @@ Cray provides an excellent implementation of the [SHMEM](https://github.com/jeff
 
 See [DMAPP](https://github.com/jeffhammond/HPCInfo/blob/master/dmapp).  This API is available on the Cray XE, XK and XC architectures, but not the XT architecture.
 
+If you want MPI RMA to use DMAPP, set `MPICH_RMA_OVER_DMAPP=1` in your job environment.
+
 ## Topology
 
 See [cray.c](https://github.com/jeffhammond/HPCInfo/blob/master/topology/cray.c) in the repo for older info.
