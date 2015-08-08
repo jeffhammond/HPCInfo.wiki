@@ -1,6 +1,6 @@
 = Overview =
 
-''These are Jeff's notes for the OpenACC telecon on 4/23/2003 regarding atomics.''
+''These are Jeff's notes for the OpenACC telecon on 4/23/2013 regarding atomics.''
 
 = Atomic Support in Other Programming Models =
 
