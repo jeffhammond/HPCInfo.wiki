@@ -31,7 +31,19 @@ cd build-clang-essl && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/tool
 
 [Edison](http://www.nersc.gov/users/computational-systems/edison/) is the [[Cray]] XC30 at NERSC.
 
-Just use the toolchain file in the repo.
+Make this change in `CMakeLists.txt`:
+```
+cmake_minimum_required(VERSION 2.8.11)
+#cmake_minimum_required(VERSION 2.8.12)
+```
+
+Then do this:
+```
+module unload darshan # Darshan ruins everything
+#module load cmake/2.8.12.2 # see above
+export CRAY_LINK_TYPE=static
+rm -rf * ; cmake .. -DBUILD_SHARED_LIBS=OFF -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/Edison-intel-mpich-mkl.cmake -DCMAKE_INSTALL_PREFIX=$HOME/ELEMENTAL/git/install-intel && make -j16
+```
 
 ## Mac Laptop
 
