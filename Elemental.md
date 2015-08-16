@@ -5,28 +5,6 @@
 
 # Building
 
-## Blue Gene/Q
-
-This is how I did a site installation at ALCF:
-
-```
-#!/bin/sh +x
-
-export DATE="20121208"
-
-cd build-gnu-netlib && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/BGQ-Vesta-gnu-netlib.cmake -DELEM_EXAMPLES=ON -DELEM_TESTS=ON -DCMAKE_INSTALL_PREFIX=/soft/libraries/unsupported/elemental/${DATE}/gcc/netlib/ && make -j16 && make install && cd ..
-
-cd build-gnu-essl && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/BGQ-Vesta-gnu-essl.cmake -DELEM_EXAMPLES=ON -DELEM_TESTS=ON -DCMAKE_INSTALL_PREFIX=/soft/libraries/unsupported/elemental/${DATE}/gcc/essl/ && make -j16 && make install && cd ..
-
-cd build-xl-netlib && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/BGQ-Vesta-xl-netlib.cmake -DELEM_EXAMPLES=ON -DELEM_TESTS=ON -DCMAKE_INSTALL_PREFIX=/soft/libraries/unsupported/elemental/${DATE}/xl/netlib/ && make -j16 && make install && cd ..
-
-cd build-xl-essl && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/BGQ-Vesta-xl-essl.cmake -DELEM_EXAMPLES=ON -DELEM_TESTS=ON -DCMAKE_INSTALL_PREFIX=/soft/libraries/unsupported/elemental/${DATE}/xl/essl/ && make -j16 && make install && cd ..
-
-cd build-clang-netlib && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/BGQ-Vesta-clang-netlib.cmake -DELEM_EXAMPLES=ON -DELEM_TESTS=ON -DCMAKE_INSTALL_PREFIX=/soft/libraries/unsupported/elemental/${DATE}/llvm/netlib/ && make -j16 && make install && cd ..
-
-cd build-clang-essl && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/BGQ-Vesta-clang-essl.cmake -DELEM_EXAMPLES=ON -DELEM_TESTS=ON -DCMAKE_INSTALL_PREFIX=/soft/libraries/unsupported/elemental/${DATE}/llvm/essl/ && make -j16 && make install && cd ..
-```
-
 ## Cray XC30
 
 [Edison](http://www.nersc.gov/users/computational-systems/edison/) is the [[Cray]] XC30 at NERSC.
@@ -68,6 +46,29 @@ rm -rf * ; cmake .. -DCMAKE_C_COMPILER=/opt/mpich/dev/intel/default/bin/mpicc \
 -DCMAKE_INSTALL_PREFIX=$HOME/Work/Elemental/install-intel15 && make && make install
 ```
 Note that the Intel build of MPI must be first (from the left) in ```PATH``` otherwise CMake is stupid and refuses to abide by the wrappers (assuming they are prepended with the absolute path), hence detects the wrong libraries.
+
+## Blue Gene/Q
+
+This is how I did a site installation at ALCF:
+
+```
+#!/bin/sh +x
+
+# This date should give you pause about how accurate the following information is...
+export DATE="20121208"
+
+cd build-gnu-netlib && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/BGQ-Vesta-gnu-netlib.cmake -DELEM_EXAMPLES=ON -DELEM_TESTS=ON -DCMAKE_INSTALL_PREFIX=/soft/libraries/unsupported/elemental/${DATE}/gcc/netlib/ && make -j16 && make install && cd ..
+
+cd build-gnu-essl && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/BGQ-Vesta-gnu-essl.cmake -DELEM_EXAMPLES=ON -DELEM_TESTS=ON -DCMAKE_INSTALL_PREFIX=/soft/libraries/unsupported/elemental/${DATE}/gcc/essl/ && make -j16 && make install && cd ..
+
+cd build-xl-netlib && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/BGQ-Vesta-xl-netlib.cmake -DELEM_EXAMPLES=ON -DELEM_TESTS=ON -DCMAKE_INSTALL_PREFIX=/soft/libraries/unsupported/elemental/${DATE}/xl/netlib/ && make -j16 && make install && cd ..
+
+cd build-xl-essl && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/BGQ-Vesta-xl-essl.cmake -DELEM_EXAMPLES=ON -DELEM_TESTS=ON -DCMAKE_INSTALL_PREFIX=/soft/libraries/unsupported/elemental/${DATE}/xl/essl/ && make -j16 && make install && cd ..
+
+cd build-clang-netlib && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/BGQ-Vesta-clang-netlib.cmake -DELEM_EXAMPLES=ON -DELEM_TESTS=ON -DCMAKE_INSTALL_PREFIX=/soft/libraries/unsupported/elemental/${DATE}/llvm/netlib/ && make -j16 && make install && cd ..
+
+cd build-clang-essl && rm -rf * && cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/BGQ-Vesta-clang-essl.cmake -DELEM_EXAMPLES=ON -DELEM_TESTS=ON -DCMAKE_INSTALL_PREFIX=/soft/libraries/unsupported/elemental/${DATE}/llvm/essl/ && make -j16 && make install && cd ..
+```
 
 # Running Tests
 
