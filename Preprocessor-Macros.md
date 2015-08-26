@@ -122,6 +122,7 @@ Manually extracted from Cray compilers (i.e. verified):
 <tr><th>Macro</th><th>Meaning</th></tr>
 <tr><td>__CRAYXT</td><td>Defined on the Cray XT architecture.</td></tr>
 <tr><td>__CRAYXE</td><td>Defined on the Cray XE architecture.</td></tr>
+<tr><td>__CRAYXC</td><td>Defined on the Cray XC architecture.</td></tr>
 <tr><td>__CRAYXT_COMPUTE_LINUX_TARGET</td><td>Defined when Cray is using Linux, as opposed to Catamount.</td></tr>
 </table>
 
