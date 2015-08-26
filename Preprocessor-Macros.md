@@ -125,7 +125,7 @@ Manually extracted from Cray compilers (i.e. verified):
 <tr><td>__CRAYXT_COMPUTE_LINUX_TARGET</td><td>Defined when Cray is using Linux, as opposed to Catamount.</td></tr>
 </table>
 
-From [http://docs.cray.com/books/S-2179-52/html-S-2179-52/zfixeddt715h8f.html Cray documentation] (i.e. reputable):
+From [Cray documentation](http://docs.cray.com/books/S-2179-52/html-S-2179-52/zfixeddt715h8f.html) (i.e. reputable):
 <table border="1" cellpadding="5" cellspacing="0">
 <tr><th>Macro</th><th>Meaning</th></tr>
 <tr><td>__sv</td><td>Defined as 1 on all Cray X1 systems.</td></tr>
@@ -138,7 +138,7 @@ From [http://docs.cray.com/books/S-2179-52/html-S-2179-52/zfixeddt715h8f.html Cr
 <tr><td>CRAY</td><td>Defined as 1 on UNICOS/mp systems. This macro is not defined in strict-conformance mode.</td></tr>
 </table>
 
-From [http://lists.eecs.utk.edu/pipermail/perfapi-devel/attachments/20090908/52348040/papi_c_pcl-0001.pl PAPI source code] (i.e. unverified):
+From [PAPI source code](http://lists.eecs.utk.edu/pipermail/perfapi-devel/attachments/20090908/52348040/papi_c_pcl-0001.pl) (i.e. unverified):
 <table border="1" cellpadding="5" cellspacing="0">
 <tr><th>Macro</th><th>Meaning</th></tr>
 <tr><td>__crayxt</td><td>Defined on the Cray XT architecture.</td></tr>
@@ -147,7 +147,7 @@ From [http://lists.eecs.utk.edu/pipermail/perfapi-devel/attachments/20090908/523
 
 ## Blue Gene
 
-From [http://publib.boulder.ibm.com/infocenter/compbgpl/v9v111/index.jsp?topic=/com.ibm.bg9111.doc/bgusing/bg_platform_related.htm IBM Blue Gene/P compiler documentation] and [http://pic.dhe.ibm.com/infocenter/compbg/v121v141/index.jsp?topic=%2Fcom.ibm.xlcpp121.bg.doc%2Fcompiler_ref%2Fmacros_platform.html IBM Blue Gene/Q compiler documentation] (i.e. reliable):
+From [IBM Blue Gene/P compiler documentation](http://publib.boulder.ibm.com/infocenter/compbgpl/v9v111/index.jsp?topic=/com.ibm.bg9111.doc/bgusing/bg_platform_related.htm) and [IBM Blue Gene/Q compiler documentation](http://pic.dhe.ibm.com/infocenter/compbg/v121v141/index.jsp?topic=%2Fcom.ibm.xlcpp121.bg.doc%2Fcompiler_ref%2Fmacros_platform.html) (i.e. reliable):
 <table border="1" cellpadding="5" cellspacing="0">
 <tr><th>Macro</th><th>Meaning</th></tr>
 <tr><td>__bg__</td><td>Indicates that this is a Blue Gene platform.</td></tr>
