@@ -25,7 +25,11 @@ C++11|``__cplusplus = 201103L``|ISO/IEC 14882:2011
 UPC|``__UPC__``|UPC Identification
 UPC|``__UPC_DYNAMIC_THREADS__``|The integer constant 1 in the dynamic THREADS translation environment.
 UPC|``__UPC_STATIC_THREADS__``|The integer constant 1 in the static THREADS translation environment.</td>
-OpenMP|``_OPENMP``|OpenMP Identification
+OpenMP|``_OPENMP``|OpenMP
+OpenMP|``_OPENMP = 200505``|OpenMP 2.5
+OpenMP|``_OPENMP = 200805``|OpenMP 3.0
+OpenMP|``_OPENMP = 201107``|OpenMP 3.1
+OpenMP|``_OPENMP = 201307``|OpenMP 4.0
 
 # Compilers
 
