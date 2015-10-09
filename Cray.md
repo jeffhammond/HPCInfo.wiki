@@ -148,7 +148,7 @@ Cray provides an excellent implementation of the [SHMEM](https://github.com/jeff
 
 See [DMAPP](https://github.com/jeffhammond/HPCInfo/blob/master/dmapp).  This API is available on the Cray XE, XK and XC architectures, but not the XT architecture.
 
-If you want MPI RMA to use DMAPP, set `MPICH_RMA_OVER_DMAPP=1` in your job environment.
+If you want MPI RMA to use DMAPP, set `MPICH_RMA_OVER_DMAPP=1` in your job environment.  See [`man intro_mpi`](http://docs.cray.com/cgi-bin/craydoc.cgi?mode=View;id=sw_releases-o23alcrv-1426185385;idx=man_search;this_sort=release_date%20desc;q=MPICH_RMA_OVER_DMAPP;type=man;title=Message%20Passing%20Toolkit%20%28MPT%29%207.2%20Man%20Pages) for details.
 
 ## Topology
 
