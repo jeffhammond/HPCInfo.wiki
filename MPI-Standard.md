@@ -4,13 +4,13 @@ This is Jeff's TODO list for the MPI Forum, as opposed to any implementation.  F
 
 ## MPI Forum
 
-* [http://meetings.mpi-forum.org/Meeting_details.php Meeting details]
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/wiki Working groups]
-* [http://lists.mpi-forum.org/ Mailing lists]
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/query?status=!closed&reporter=jhammond Tickets I reported]
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/query?status=!closed&cc=~jhammond Active tickets I follow]
+* [Meeting details](http://meetings.mpi-forum.org/Meeting_details.php)
+* [Working groups](https://svn.mpi-forum.org/trac/mpi-forum-web/wiki)
+* [Mailing lists](http://lists.mpi-forum.org/)
+* [Tickets I reported](https://svn.mpi-forum.org/trac/mpi-forum-web/query?status=!closed&reporter=jhammond)
+* [Active tickets I follow](https://svn.mpi-forum.org/trac/mpi-forum-web/query?status=!closed&cc=~jhammond)
 
-[https://svn.mpi-forum.org/trac/mpi-forum-web/wiki/MPI3Hybrid Hybrid Working Group]
+[Hybrid Working Group](https://svn.mpi-forum.org/trac/mpi-forum-web/wiki/MPI3Hybrid)
 
 # Asynchrony
 
@@ -60,14 +60,14 @@ This is Jeff's TODO list for the MPI Forum, as opposed to any implementation.  F
 
 ## Thread Support
 
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/352 Trivial text fix in <tt>MPI_Init_thread</tt> (#352)]
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/357 Always thread-safe query functions (#357)] - This is still being debated in the Hybrid WG.
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/371 Require <tt>MPI_THREAD_MULTIPLE</tt> (#371)] - Unlikely to pass any time soon.
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/373 Generalize thread-per-comm to thread-per-object (#373)] - Seems unlikely to pass any time soon.
+* [Trivial text fix in <tt>MPI_Init_thread</tt> (#352)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/352)
+* [Always thread-safe query functions (#357)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/357) - This is still being debated in the Hybrid WG.
+* [Require <tt>MPI_THREAD_MULTIPLE</tt> (#371)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/371) - Unlikely to pass any time soon.
+* [Generalize thread-per-comm to thread-per-object (#373)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/373) - Seems unlikely to pass any time soon.
 
 ## Subsetting on Communicators
 
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/381 Communicator info keys (#381)] - Performance-oriented disabling of wildcards on communicators.
+* [Communicator info keys (#381)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/381) - Performance-oriented disabling of wildcards on communicators.
 
 ## Memory Allocation
 
