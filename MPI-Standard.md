@@ -16,47 +16,47 @@ This is Jeff's TODO list for the MPI Forum, as opposed to any implementation.  F
 
 ## RMA
 
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/369 RMA <tt>same_disp</tt> key (#369)]
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/396 RMA needs new assertions for passive-target epochs (#396)]
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/397 extend the use of <tt>MPI_WIN_SHARED_QUERY</tt> to all windows (#397)]
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/398 request-based remote completion for RMA (#398)]
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/399 generalize <tt>same_op_no_op</tt> and allow user to specify all ops to be used (#399)]
+* [RMA <tt>same_disp</tt> key (#369)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/369)
+* [RMA needs new assertions for passive-target epochs (#396)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/396)
+* [extend the use of <tt>MPI_WIN_SHARED_QUERY</tt> to all windows (#397)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/397)
+* [request-based remote completion for RMA (#398)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/398)
+* [generalize <tt>same_op_no_op</tt> and allow user to specify all ops to be used (#399)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/399)
 
 ## Generalized Requests and Active Messages
 
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/wiki/Proposal MPICH-style generalized requests]
+* [MPICH-style generalized requests](https://svn.mpi-forum.org/trac/mpi-forum-web/wiki/Proposal)
 * Active messages were DOA in MPI 3.0 due to priority of RMA.  Now that RMA is done, maybe we can achieve something useful here.
 
 # Datatypes and Reductions
 
 ## Better Reductions
 
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/34 Extend predefined MPI_Op's to user defined datatypes composed of a single, predefined type (#34)]
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/338 <tt>MPI_Accumulate</tt>-style Behavior For Predefined Reduction Operations (#338)] - closely related to #34
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/353 <tt>MPI_Reduce_local</tt> symmetry w.r.t. <tt>MPI_IN_PLACE</tt> (#353)] - withdrawn (pointless)
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/407 receive and reduce - new p2p function (#407)] - See https://svn.mpi-forum.org/trac/mpi-forum-web/wiki/PtpWikiPage/notes-2014-02-03
+* [Extend predefined MPI_Op's to user defined datatypes composed of a single, predefined type (#34)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/34)
+* [<tt>MPI_Accumulate</tt>-style Behavior For Predefined Reduction Operations (#338)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/338) - closely related to #34
+* [<tt>MPI_Reduce_local</tt> symmetry w.r.t. <tt>MPI_IN_PLACE</tt> (#353)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/353) - withdrawn (pointless)
+* [receive and reduce - new p2p function (#407)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/407) - See https://svn.mpi-forum.org/trac/mpi-forum-web/wiki/PtpWikiPage/notes-2014-02-03
 
 ## New Built-in Types
 
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/318 New quad precision predefined data types (#318)]
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/319 Longer types for use with <tt>MPI_MINLOC</tt> and <tt>MPI_MAXLOC</tt> (#319)]
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/342 <tt>MPI_{MAX,MIN}LOC</tt> needs to work with more pairs (#342)] (redundant with #319)
+* [New quad precision predefined data types (#318)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/318)
+* [Longer types for use with <tt>MPI_MINLOC</tt> and <tt>MPI_MAXLOC</tt> (#319)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/319)
+* [<tt>MPI_{MAX,MIN}LOC</tt> needs to work with more pairs (#342)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/342) (redundant with #319)
 
 ## Datatype Functions
 
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/356 Clarify what functions can be called on uncommitted datatypes (#356)] 
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/382 MPI datatype info keys (#382)]
+* [Clarify what functions can be called on uncommitted datatypes (#356)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/356)
+* [MPI datatype info keys (#382)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/382)
 
 # Other
 
 ## Info Objects
 
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/370 Support for integer info keys (#370)] - Better to have general type support.
+* [Support for integer info keys (#370)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/370) - Better to have general type support.
 
 ## Comm_split types
 
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/372 Add <tt>Comm_split_typed</tt> keys other than SHARED (#372)] - See notes in my printed copy of MPI-3.0 as well.
-* [https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/297 <tt> MPI_COMM_TYPE_NEIGHBORHOOD</tt> (#297)].  Closely related to 372.
+* [Add <tt>Comm_split_typed</tt> keys other than SHARED (#372)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/372) - See notes in my printed copy of MPI-3.0 as well.
+* [<tt> MPI_COMM_TYPE_NEIGHBORHOOD</tt> (#297)](https://svn.mpi-forum.org/trac/mpi-forum-web/ticket/297).  Closely related to 372.
 
 ## Thread Support
 
