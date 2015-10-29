@@ -125,8 +125,6 @@ The [[K computer]] was developed by Fujitsu.
 
 Recent [[Cray]] supercomputers include the XT, XE, XK, and XC series.
 
-Intel [[MIC]] is not really a supercomputer but rather a powerful coprocessor that can be used to build supercomputers.
-
 [[Allocations]] is my page on how to get access to supercomputers (for free).
 
 [[Mac]] is not a supercomputer by any means but a lot of people use it for development.
