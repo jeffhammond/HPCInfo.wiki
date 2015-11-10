@@ -29,13 +29,13 @@ else
 fi
 if [ -d ${TDIR} ] ; then
   echo ${TDIR} already exists! Using existing copy.
-else                                                                                                                                                                  
-  echo Unpacking ${FILE}                                                                                                                                              
-  tar -xzf ${FILE}                                                                                                                                                    
-fi                                                                                                                                                                    
-if [ -f ${BIN} ] ; then                                                                                                                                               
-  echo ${BIN} already exists! Skipping build.                                                                                                                         
-else                                                                                                                                                                  
+else
+  echo Unpacking ${FILE}
+  tar -xzf ${FILE}
+fi
+if [ -f ${BIN} ] ; then
+  echo ${BIN} already exists! Skipping build.
+else
   cd ${TOP}/${TDIR}                                                                                                                                                   
   ./configure --prefix=${TOP} && make -j ${MAKE_JNUM} && make install
   if [ "x$?" != "x0" ] ; then
