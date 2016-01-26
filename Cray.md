@@ -10,7 +10,7 @@ The Cray XT series used the Seastar interconnect and Portals 3 network API, whic
 
 ## Cray XE (Gemini interconnect)
 
-The Cray XE series introduced the Gemini interconnect, which has much better support for one-sided programming models, including [SHMEM](https://github.com/jeffhammond/HPCInfo/blob/master/shmem), [UPC](https://github.com/jeffhammond/HPCInfo/blob/master/upc) and [CAF](https://github.com/jeffhammond/HPCInfo/blob/master/coarray-f), using the [DMAPP](https://github.com/jeffhammond/HPCInfo/blob/master/dmapp) API.  [MPI]((https://github.com/jeffhammond/HPCInfo/blob/master/mpi) performance improved substantially in the area of messaging-rate despite the lack of hardware-assisted mapping.
+The Cray XE series introduced the Gemini interconnect, which has much better support for one-sided programming models, including [SHMEM](https://github.com/jeffhammond/HPCInfo/blob/master/shmem), [UPC](https://github.com/jeffhammond/HPCInfo/blob/master/upc) and [CAF](https://github.com/jeffhammond/HPCInfo/blob/master/coarray-f), using the [DMAPP](https://github.com/jeffhammond/HPCInfo/blob/master/dmapp) API.  [MPI](https://github.com/jeffhammond/HPCInfo/blob/master/mpi) performance improved substantially in the area of messaging-rate despite the lack of hardware-assisted mapping.
 
 Gemini connects directly to the CPUs via HyperTransport, which limits the CPU sockets to those produced by AMD.
 
