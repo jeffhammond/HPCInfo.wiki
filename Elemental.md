@@ -20,7 +20,9 @@ Then do this:
 module unload darshan # Darshan ruins everything
 #module load cmake/2.8.12.2 # see above
 export CRAY_LINK_TYPE=static
-rm -rf * ; cmake .. -DBUILD_SHARED_LIBS=OFF -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/Edison-intel-mpich-mkl.cmake -DCMAKE_INSTALL_PREFIX=$HOME/ELEMENTAL/git/install-intel && make -j16
+rm -rf * ; cmake .. -DBUILD_SHARED_LIBS=OFF \
+-DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/Edison-intel-mpich-mkl.cmake \
+-DCMAKE_INSTALL_PREFIX=$HOME/ELEMENTAL/git/install-intel && make -j16
 ```
 
 ## Mac Laptop
