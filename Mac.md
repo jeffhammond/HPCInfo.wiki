@@ -6,7 +6,7 @@ This documentation assumes you know what a proxy is and why you need it.
 
 [Proxifier](http://www.proxifier.com/mac/) is a very nice GUI for proxies that supports rules to selectively apply different proxies for different applications, servers and/or ports.  It is not free (as in beer).
 
-I setup Proxifier for use with Intel's [Endeavor](www.top500.org/system/176908) in Proxifier as follows.
+I setup Proxifier for use with Intel's [Endeavor](http://www.top500.org/system/176908) in Proxifier as follows.
 
 Proxy
 * Address = proxy.jf.intel.com
