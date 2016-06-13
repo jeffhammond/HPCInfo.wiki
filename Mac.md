@@ -49,6 +49,7 @@ You need to download [connect.c](http://foo-projects.org/~sofar/connect.c) and c
 ## Homebrew
 
 - http://brew.sh/
+- http://blog.shvetsov.com/2014/11/homebrew-cheat-sheet-and-workflow.html
 - http://www.commandlinefu.com/commands/view/4831/update-all-packages-installed-via-homebrew
 ```
 brew update && brew install `brew outdated`
@@ -67,6 +68,15 @@ brew install --HEAD llvm35 --with-clang --with-libcxx --rtti
 # works around bug reported already
 brew install --HEAD isl && brew install --HEAD cloog && brew install -v --HEAD llvm35 --with-clang --with-libcxx --with-asan --rtti
 ```
+
+### Cleanup
+
+```
+brew cleanup -ns # dry run
+brew cleanup -s # for real
+```
+
+
 
 ## Macports
 
