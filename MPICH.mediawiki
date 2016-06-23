@@ -56,3 +56,10 @@ Work on the [http://wiki.mpich.org/mpe/index.php/Main_Page MPE Wiki].  In partic
 = Blue Gene/Q =
 
 See [[MPICH on Blue Gene/Q]]
+
+= Count safety =
+
+When trying to fix such issues, use the following, to ensure that `configure` tests do not fail due to incorrect declaration.
+```
+-Wshorten-64-to-32 -Werror -Wno-incompatible-library-redeclaration
+```
