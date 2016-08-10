@@ -1,18 +1,18 @@
 This pertains to an older version of Dalton.  Please upgrade to the latest Dalton release.
 
-== Overview ==
+## Overview
 
-Dalton is a quantum chemistry program developed primarily in Europe which emphasizes molecular properties.  It was not designed to run on supercomputers but achieves reasonably scalability for the subset of features which are parallelized perform fairly well.  Only the DFT code runs in parallel (in direct mode) so you should not attempt to run the MCSCF or CC methods on BGP.  Parallel CC properties are available in [[NWChem]].
+Dalton is a quantum chemistry program developed primarily in Europe which emphasizes molecular properties.  It was not designed to run on supercomputers but achieves reasonably scalability for the subset of features which are parallelized perform fairly well.  Only the DFT code runs in parallel (in direct mode) so you should not attempt to run the MCSCF or CC methods on BGP.  Parallel CC properties are available in NWChem.
 
-You can find instructions on how to license Dalton from the [http://www.kjemi.uio.no/software/dalton/dalton.html Dalton home page].  Community support is often all that is available but the quality of the code and extensive documentation make usage rather straightforward.  For BGP-specific problems with Dalton, you may contact me after you have determined that you are using Dalton correctly (your exact input runs correctly on another platform).
+You can find instructions on how to license Dalton from the [Dalton home page](http://www.kjemi.uio.no/software/dalton/dalton.html).  Community support is often all that is available but the quality of the code and extensive documentation make usage rather straightforward.  For BGP-specific problems with Dalton, you may contact me after you have determined that you are using Dalton correctly (your exact input runs correctly on another platform).
 
-== Building Dalton ==
+## Building Dalton
 
-=== Blue Gene/P ===
+### Blue Gene/P
 
-To configure Dalton on BGP, you should start use the configure script for an AIX system: './configure -aix' in the top Dalton source directory (i.e. /home/$USER/dalton-2.0).  Accept all the default options even though they are wrong, then manually change them in Makefile.config.  These are the settings in Makefile.config which can be used to successfully build Dalton on Intrepid:
+To configure Dalton on BGP, you should start use the configure script for an AIX system: `./configure -aix` in the top Dalton source directory (i.e. `/home/$USER/dalton-2.0`).  Accept all the default options even though they are wrong, then manually change them in Makefile.config.  These are the settings in Makefile.config which can be used to successfully build Dalton on Intrepid:
 
-<pre>
+```
 ARCH        = rs6000
 #
 CPPFLAGS      = -WF,-DSYS_AIX,-DVAR_MFDS,-DVAR_SPLITFILES,-D'INSTALL_WRKMEM=600000000',-D'INSTALL_BASDIR="/home/$USER/dalton-2.0/basis/"',-DVAR_MPI,-DIMPLICIT_NONE
@@ -32,19 +32,19 @@ ARFLAGS       = rvs
 MPI_INCLUDE_DIR = /bgsys/drivers/ppcfloor/comm/include
 MPI_LIB_PATH    = -L/bgsys/drivers/ppcfloor/comm/lib
 MPI_LIB         = -lfmpich_.cnk -lmpich.cnk -ldcmf.cnk -ldcmfcoll.cnk -lpthread -lrt -L/bgsys/drivers/ppcfloor/runtime/SPI -lSPI.cna
-</pre>
+```
 
-You need to modify cc/crayio.c by adding the following three lines at the top of the file:
+You need to modify `cc/crayio.c` by adding the following three lines at the top of the file:
 
-<pre>
+```c
 /* BlueGene/P https://wiki.alcf.anl.gov/index.php/Compiling_and_linking */
 #define _LARGEFILE64_SOURCE
 #define _FILE_OFFSET_BITS 64
-</pre>
+```
 
-You also need to modify gp/gphjj.F by commenting out the following lines with "cc" and adding the second line (technically optional):
+You also need to modify `gp/gphjj.F` by commenting out the following lines with `cc` and adding the second line (technically optional):
 
-<pre>
+```c
 #if defined (SYS_AIX)
       WRITE(LUPRI,*) 'BGP has no obvious system traceback facility.'
 C  920522-hjaaj -- ad hoc routine for creating traceback on IBM-AIX
@@ -58,26 +58,26 @@ C
 cc      call SIGNAL(SIGTRAP,xl__trce)
 cc      i = i/j
 #endif
-</pre>
+```
 
-Manual compilation of amfi/amfi.F is necessary because lower optimization is necessary.  After issuing the following command in dalton-2.0/amfi, go back to the Dalton top directory and complete the build.
+Manual compilation of `amfi/amfi.F` is necessary because lower optimization is necessary.  After issuing the following command in `dalton-2.0/amfi`, go back to the Dalton top directory and complete the build.
 
-<pre>
+```
 mpixlf77_r -I../include -WF,-DSYS_AIX,-DVAR_MFDS,-D'INSTALL_WRKMEM=60000000',-D'INSTALL_BASDIR="/home/$USER/dalton-2.0/basis/"',-DVAR_MPI,-DIMPLICIT_NONE \
 -O3 -qarch=450d -qtune=450 -qextname -c amfi.F
-</pre>
+```
 
 These instructions are correct as of June 2, 2009.
 
-=== Cray XE6 ===
+### Cray XE6
 
-* crayftn does not include cwd by default so one must add -I. to INCLUDES in Makefile.config.
-* sirius/koopro4.F cannot be compiled with -O2 using crayftn but -O1 works.
-* crayftn leads to link errors from MPICH code to GNI and XPMEM so I will try PGI instead.
+* `crayftn` does not include cwd by default so one must add -I. to INCLUDES in `Makefile.config`.
+* `sirius/koopro4.F` cannot be compiled with `-O2` using `crayftn` but `-O1` works.
+* `crayftn` leads to link errors from MPICH code to GNI and XPMEM so I will try PGI instead.
 
-This is the Makefile.config leads to a successful build with PGI compilers.  Correct execution not yet verified.
+This is the `Makefile.config` leads to a successful build with PGI compilers.  Correct execution not yet verified.
 
-<pre>
+```
 ARCH        = linux
 #
 #
@@ -125,11 +125,11 @@ MPI_LIB         =
 
 .F.i:
         $(F77) $(INCLUDES) $(CPPFLAGS) -E $*.F > $*.i
-</pre>
+```
 
 I am using these modules:
 
-<pre>
+```
   1) modules                                                                   12) Base-opts/1.0.2-1.0301.21771.3.3.gem
   2) nodestat/2.2-1.0301.22648.3.3.gem                                         13) xtpe-network-gemini
   3) sdb/1.0-1.0301.22744.3.24.gem                                             14) pgi/10.9.0
@@ -142,17 +142,17 @@ I am using these modules:
  10) xpmem/0.1-2.0301.22550.3.6.gem                                            21) xt-asyncpe/4.5
  11) slurm                                                                     22) PrgEnv-pgi/3.1.37AA
 
-</pre>
+```
 
-=== POWER7 ===
+### POWER7
 
-* "-O3 -qtune/qarch=auto" leads to XLF segfault for pdpack/scatter-io.c while "-O3 -qtune/qarch=pwr7" is fine, which has to be a bug.  ''Update: this has been fixed.''
-* cc/cc_hyppol.F compilation fails with -O4 or -O5 but -O3 works.
+* `-O3 -qtune/qarch=auto` leads to XLF segfault for `pdpack/scatter-io.c` while `-O3 -qtune/qarch=pwr7` is fine, which has to be a bug.  ''Update: this has been fixed.''
+* `cc/cc_hyppol.F` compilation fails with -O4 or -O5 but -O3 works.
 * Linking with -O5 takes an extremely long time.
 
-This Makefile.config works for serial execution.  Using the Linux target did not work.
+This `Makefile.config` works for serial execution.  Using the Linux target did not work.
 
-<pre>
+```
 ARCH        = rs6000
 #
 #
@@ -189,25 +189,21 @@ default : dalton.x
 
 .F.i:
         $(F77) $(INCLUDES) $(CPPFLAGS) -E $*.F > $*.i
-</pre>
+```
 
-== Running Jobs ==
+## Running Jobs
 
 The Dalton run script does not work with the BGP queue system.  You must either modify the script to work with the queue system (create two scripts - one for running and one for clean-up) or use the binary directly.
 
 Actually, one should be able to run the Dalton script as a script job within Cobalt (or other scheduler).  I just haven't verified that it works.  On ALCF systems, one needs to use <tt>cobalt-mpirun</tt>.
 
-== Known Bugs ==
+## Known Bugs
 
 * Some of the Dalton test jobs fail on many platforms, particularly those related to geometry derivatives.  If most of the test jobs pass, your binary is probably good.
 * Due to file naming conventions, one cannot run Dalton on 1000+ nodes.  Hence, the biggest job you should run on BGP is 999 nodes on a 1024-node partition.  Running on 512 nodes is fine, of course.  '''THIS BUG HAS BEEN FIXED'''.  If necessary, please ask Jeff for the patch.
 * The Dalton 2.0 patched release which includes CAM-B3LYP contains a bug in the quadratic response function only for parallel execution.  Polarizabilities will be correct but hyperpolarizabilities are not.  TDDFT excited-states (poles of the linear response function) should be correct but two-photon properties are likely wrong but neither has been tested.  The developers are aware of this problem but have not provided a solution.
 * PBE and PBE0 are '''wrong''' for properties.  See the user list for details.
 
-== Patches ==
+## Patches
 
 http://www.scalalife.eu/content/dalton-downloads
-
-== Parallel Performance ==
-
-To be added lated.
