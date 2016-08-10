@@ -1,8 +1,10 @@
+This pertains to an older version of Dalton.  Please upgrade to the latest Dalton release.
+
 == Overview ==
 
 Dalton is a quantum chemistry program developed primarily in Europe which emphasizes molecular properties.  It was not designed to run on supercomputers but achieves reasonably scalability for the subset of features which are parallelized perform fairly well.  Only the DFT code runs in parallel (in direct mode) so you should not attempt to run the MCSCF or CC methods on BGP.  Parallel CC properties are available in [[NWChem]].
 
-You can find instructions on how to license Dalton from the [http://www.kjemi.uio.no/software/dalton/dalton.html Dalton home page].  Community support is often all that is available but the quality of the code and extensive documentation make usage rather straightforward.  For BGP-specific problems with Dalton, you may contact [http://www.alcf.anl.gov/about/dir_detail.php?id=868 Jeff Hammond] after you have determined that you are using Dalton correctly (your exact input runs correctly on another platform).
+You can find instructions on how to license Dalton from the [http://www.kjemi.uio.no/software/dalton/dalton.html Dalton home page].  Community support is often all that is available but the quality of the code and extensive documentation make usage rather straightforward.  For BGP-specific problems with Dalton, you may contact me after you have determined that you are using Dalton correctly (your exact input runs correctly on another platform).
 
 == Building Dalton ==
 
