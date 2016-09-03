@@ -468,7 +468,7 @@ fi
 ```
 
 ### Snapshot
-```
+```sh
 #!/bin/bash +x
 
 JNUM=30
