@@ -13,28 +13,28 @@ See http://gcc.gnu.org/
 ## Settings
 
 * Tukey (new ALCF visualization cluster)
-```
+```sh
 export GCC_BUILD=$HOME/TUKEY/GCC
 export GCC_DIR=/soft/compilers/gcc/4.8.1 
 export CPU=barcelona
 ```
 
 * Eureka (old ALCF visualization cluster)
-```
+```sh
 export GCC_BUILD=/scratch
 export GCC_DIR=/soft/apps/gcc-4.8.1
 export CPU=native
 ```
 
 * Hokiespeed
-```
+```sh
 export GCC_BUILD=/tmp
 export GCC_DIR=$HOME/GCC/gcc-4.8.1
 export CPU=corei7
 ```
 
 * Odyssey (Harvard)
-```
+```sh
 export GCC_BUILD=/scratch/$USER
 export GCC_DIR=$HOME/GCC/gcc-4.8.1
 #export CPU=bdver2
@@ -42,7 +42,7 @@ export CPU=native
 ```
 
 * Kayla (see http://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html and http://gcc.gnu.org/wiki/ARMv7)
-```
+```sh
 export GCC_BUILD=/tmp/$USER
 export GCC_DIR=$HOME/GCC/gcc-4.8.1
 export CPU=armv7-a
@@ -64,7 +64,7 @@ GMP ---- MPFR ---- MPC ----|
 ```
 
 ### GMP 4.3.2
-```
+```sh
 cd $GCC_BUILD && \
 wget ftp://gcc.gnu.org/pub/gcc/infrastructure/gmp-4.3.2.tar.bz2 && \
 tar -xjf gmp-4.3.2.tar.bz2 && \
@@ -79,7 +79,7 @@ cd $GCC_BUILD ; \
 ```
 
 ### MPFR 2.4.2
-```
+```sh
 cd $GCC_BUILD && \
 wget ftp://gcc.gnu.org/pub/gcc/infrastructure/mpfr-2.4.2.tar.bz2 && \
 tar -xjf mpfr-2.4.2.tar.bz2 && \
@@ -94,7 +94,7 @@ cd $GCC_BUILD ; \
 ```
 
 ### MPC 0.8.1
-```
+```sh
 cd $GCC_BUILD && \
 wget ftp://gcc.gnu.org/pub/gcc/infrastructure/mpc-0.8.1.tar.gz && \
 tar -xzf mpc-0.8.1.tar.gz && \
@@ -109,7 +109,7 @@ cd $GCC_BUILD ; \
 ```
 
 ### ISL 0.11.1
-```
+```sh
 cd $GCC_BUILD && \
 wget ftp://gcc.gnu.org/pub/gcc/infrastructure/isl-0.11.1.tar.bz2 && \
 tar -xjf isl-0.11.1.tar.bz2 && \
@@ -124,7 +124,7 @@ cd $GCC_BUILD ; \
 ```
 
 ### Cloog 0.18.0
-```
+```sh
 cd $GCC_BUILD && \
 wget ftp://gcc.gnu.org/pub/gcc/infrastructure/cloog-0.18.0.tar.gz && \
 tar -xzf cloog-0.18.0.tar.gz && \
@@ -141,12 +141,12 @@ cd $GCC_BUILD ; \
 ## GCC 4.8.1
 
 Before this step, you need to set the following (e.g. in <tt>~/.bashrc</tt>):
-```
+```sh
 export LD_LIBRARY_PATH=$GCC_DIR/lib:$LD_LIBRARY_PATH
 ```
 Without this, you cannot configure GCC because the shared libraries for the dependencies will not be found.
 
-```
+```sh
 cd $GCC_BUILD && \
 wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-4.8.1/gcc-4.8.1.tar.bz2 && \
 tar -xjf gcc-4.8.1.tar.bz2 && \
@@ -180,7 +180,7 @@ cd $GCC_BUILD
 This script was generously provided by Rob Latham, who knows a lot more about Bash than I do.
 
 This is yet to be verified...
-```
+```sh
 #!/bin/bash +x
 
 JNUM=4
@@ -264,7 +264,7 @@ process_lib gcc $GCC_VERSION bz2 releases/gcc-$GCC_VERSION /bin/gcc "
 ```
 
 ### Redundant
-```
+```sh
 #!/bin/bash +x
 
 JNUM=30
@@ -529,7 +529,7 @@ fi
 
 ## Latest 
 
-```
+```sh
 #!/bin/bash +x
 
 JNUM=60
@@ -619,14 +619,17 @@ process_lib gcc $GCC_VERSION bz2 releases/gcc-$GCC_VERSION /bin/gcc "
 
 I'm not sure this is correct yet...
 
-```
-cd $HOME/Work/GCC && \
-if [ -d $HOME/Work/GCC/git ] ; then \
-  cd $HOME/Work/GCC/git && git pull ; \
-else \
-  git clone --depth 10 https://github.com/gcc-mirror/gcc.git git ; \
-fi && \
-mkdir -p /tmp/gcc-build && cd /tmp/gcc-build && \
+```sh
+#!/bin/bash -xe
+cd $HOME/Work/GCC
+if [ -d $HOME/Work/GCC/git ] ; then
+  cd $HOME/Work/GCC/git
+  git pull
+else
+  git clone --depth 10 https://github.com/gcc-mirror/gcc.git git
+fi
+mkdir -p /tmp/gcc-build
+cd /tmp/gcc-build
 $HOME/Work/GCC/git/configure \
 --disable-multilib \
 --enable-threads=posix \
@@ -639,6 +642,7 @@ $HOME/Work/GCC/git/configure \
 --enable-lto \
 --enable-gold=yes \
 --enable-ld=yes \
---prefix=/opt/gcc/master && \
-make -j32 install
+--prefix=/opt/gcc/master
+make -j15
+sudo make install
 ```
