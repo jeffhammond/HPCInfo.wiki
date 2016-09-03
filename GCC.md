@@ -625,7 +625,7 @@ if [ -d $HOME/Work/GCC/git ] ; then \
   cd $HOME/Work/GCC/git && git pull ; \
 else \
   git clone --depth 10 https://github.com/gcc-mirror/gcc.git git ; \
-fi \
+fi && \
 mkdir -p /tmp/gcc-build && cd /tmp/gcc-build && \
 $HOME/Work/GCC/git/configure \
 --disable-multilib \
