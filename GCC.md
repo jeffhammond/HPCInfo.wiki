@@ -12,40 +12,10 @@ See http://gcc.gnu.org/
 
 ## Settings
 
-* Tukey (new ALCF visualization cluster)
 ```sh
-export GCC_BUILD=$HOME/TUKEY/GCC
-export GCC_DIR=/soft/compilers/gcc/4.8.1 
-export CPU=barcelona
-```
-
-* Eureka (old ALCF visualization cluster)
-```sh
-export GCC_BUILD=/scratch
-export GCC_DIR=/soft/apps/gcc-4.8.1
+export GCC_BUILD=/tmp/gcc-$VERSION
+export GCC_DIR=/opt/gcc/gcc-$GCC_VERSION
 export CPU=native
-```
-
-* Hokiespeed
-```sh
-export GCC_BUILD=/tmp
-export GCC_DIR=$HOME/GCC/gcc-4.8.1
-export CPU=corei7
-```
-
-* Odyssey (Harvard)
-```sh
-export GCC_BUILD=/scratch/$USER
-export GCC_DIR=$HOME/GCC/gcc-4.8.1
-#export CPU=bdver2
-export CPU=native
-```
-
-* Kayla (see http://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html and http://gcc.gnu.org/wiki/ARMv7)
-```sh
-export GCC_BUILD=/tmp/$USER
-export GCC_DIR=$HOME/GCC/gcc-4.8.1
-export CPU=armv7-a
 ```
 
 * Other
@@ -183,16 +153,16 @@ This is yet to be verified...
 ```sh
 #!/bin/bash +x
 
-JNUM=4
+JNUM=16
 
 FTP_HOST=ftp://gcc.gnu.org/pub/gcc
 
 GMP_VERSION=4.3.2
 MPFR_VERSION=2.4.2
 MPC_VERSION=0.8.1
-ISL_VERSION=0.11.1
+ISL_VERSION=0.15
 CLOOG_VERSION=0.18.0
-GCC_VERSION=4.8.2
+GCC_VERSION=6.2.0
 
 CPU=native
 
@@ -200,7 +170,6 @@ GCC_DIR=$HOME/work/tmp/GCC/gcc-$GCC_VERSION
 GCC_BUILD=${GCC_DIR}/tmp
 
 mkdir -p ${GCC_BUILD}
-
 
 # process_lib: download, configure, build, install one of the gcc prerequisite
 # libraries
@@ -219,7 +188,9 @@ process_lib() {
 	if [ -f ${FILE} ] ; then
 	    echo ${FILE} already exists! Using existing copy.
 	else
-	    wget ${FTP_HOST}/$4/${FILE}
+            # curl is better than wget on some machines (i.e. proxy)
+	    #wget ${FTP_HOST}/$4/${FILE}
+	    curl ${FTP_HOST}/$4/${FILE} -o ${FILE}
 	fi
 	echo Unpacking ${FILE}
 	tar -xaf ${FILE}
@@ -261,210 +232,6 @@ process_lib gcc $GCC_VERSION bz2 releases/gcc-$GCC_VERSION /bin/gcc "
   --with-mpc=$GCC_DIR \
   --with-cloog=$GCC_DIR \
   --with-isl=$GCC_DIR --disable-isl-version-check
-```
-
-### Redundant
-```sh
-#!/bin/bash +x
-
-JNUM=30
-
-FTP_HOST=ftp://gcc.gnu.org/pub/gcc
-
-GMP_VERSION=4.3.2
-MPFR_VERSION=2.4.2
-MPC_VERSION=0.8.1
-ISL_VERSION=0.11.1
-CLOOG_VERSION=0.18.0
-GCC_VERSION=4.8.2
-
-CPU:=native
-
-GCC_DIR=$HOME/GCC/gcc-$GCC_VERSION
-GCC_BUILD=${GCC_DIR}/tmp
-
-mkdir -p ${GCC_BUILD}
-
-cd ${GCC_BUILD}
-TOOL=gmp
-TDIR=${TOOL}-${GMP_VERSION}
-FILE=${TDIR}.tar.bz2
-INSTALLED=${GCC_DIR}/lib/libgmp.a
-if [ -d ${TDIR} ] ; then
-  echo ${TDIR} already exists! Using existing copy.
-else
-  if [ -f ${FILE} ] ; then
-    echo ${FILE} already exists! Using existing copy.
-  else
-    wget ${FTP_HOST}/infrastructure/${FILE}
-  fi
-  echo Unpacking ${FILE}                                                                                                                                              
-  tar -xjf ${FILE}
-fi
-if [ -f ${INSTALLED} ] ; then
-  echo ${INSTALLED} already exists! Skipping build.
-else
-  cd ${GCC_BUILD}/${TDIR}
-  ./configure --prefix=${GCC_DIR} && make -j ${MAKE_JNUM} && make install
-  if [ "x$?" != "x0" ] ; then
-    echo FAILURE 1
-    exit
-  fi
-fi
-
-cd ${GCC_BUILD}
-TOOL=mpfr
-TDIR=${TOOL}-${MPFR_VERSION}
-FILE=${TDIR}.tar.bz2
-INSTALLED=${GCC_DIR}/lib/libmpfr.a
-if [ -d ${TDIR} ] ; then
-  echo ${TDIR} already exists! Using existing copy.
-else
-  if [ -f ${FILE} ] ; then
-    echo ${FILE} already exists! Using existing copy.
-  else
-    wget ${FTP_HOST}/infrastructure/${FILE}
-  fi
-  echo Unpacking ${FILE}                                                                                                                                              
-  tar -xjf ${FILE}
-fi
-if [ -f ${INSTALLED} ] ; then
-  echo ${INSTALLED} already exists! Skipping build.
-else
-  cd ${GCC_BUILD}/${TDIR}
-  ./configure --prefix=${GCC_DIR} --with-gmp=$GCC_DIR && make -j ${MAKE_JNUM} && make install
-  if [ "x$?" != "x0" ] ; then
-    echo FAILURE 1
-    exit
-  fi
-fi
-
-cd ${GCC_BUILD}
-TOOL=mpc
-TDIR=${TOOL}-${MPC_VERSION}
-FILE=${TDIR}.tar.gz
-INSTALLED=${GCC_DIR}/lib/libmpc.a
-if [ -d ${TDIR} ] ; then
-  echo ${TDIR} already exists! Using existing copy.
-else
-  if [ -f ${FILE} ] ; then
-    echo ${FILE} already exists! Using existing copy.
-  else
-    wget ${FTP_HOST}/infrastructure/${FILE}
-  fi
-  echo Unpacking ${FILE}                                                                                                                                              
-  tar -xzf ${FILE}
-fi
-if [ -f ${INSTALLED} ] ; then
-  echo ${INSTALLED} already exists! Skipping build.
-else
-  cd ${GCC_BUILD}/${TDIR}
-  ./configure --prefix=${GCC_DIR} --with-gmp=$GCC_DIR && make -j ${MAKE_JNUM} && make install
-  if [ "x$?" != "x0" ] ; then
-    echo FAILURE 1
-    exit
-  fi
-fi
-
-cd ${GCC_BUILD}
-TOOL=isl
-TDIR=${TOOL}-${ISL_VERSION}
-FILE=${TDIR}.tar.bz2
-INSTALLED=${GCC_DIR}/lib/libisl.a
-if [ -d ${TDIR} ] ; then
-  echo ${TDIR} already exists! Using existing copy.
-else
-  if [ -f ${FILE} ] ; then
-    echo ${FILE} already exists! Using existing copy.
-  else
-    wget ${FTP_HOST}/infrastructure/${FILE}
-  fi
-  echo Unpacking ${FILE}                                                                                                                                              
-  tar -xjf ${FILE}
-fi
-if [ -f ${INSTALLED} ] ; then
-  echo ${INSTALLED} already exists! Skipping build.
-else
-  cd ${GCC_BUILD}/${TDIR}
-  ./configure --prefix=${GCC_DIR} --with-gmp-prefix=$GCC_DIR --with-gcc-arch=$CPU && make -j ${MAKE_JNUM} && make install
-  if [ "x$?" != "x0" ] ; then
-    echo FAILURE 1
-    exit
-  fi
-fi
-
-cd ${GCC_BUILD}
-TOOL=cloog
-TDIR=${TOOL}-${CLOOG_VERSION}
-FILE=${TDIR}.tar.gz
-INSTALLED=${GCC_DIR}/lib/libcloog-isl.a
-if [ -d ${TDIR} ] ; then
-  echo ${TDIR} already exists! Using existing copy.
-else
-  if [ -f ${FILE} ] ; then
-    echo ${FILE} already exists! Using existing copy.
-  else
-    wget ${FTP_HOST}/infrastructure/${FILE}
-  fi
-  echo Unpacking ${FILE}                                                                                                                                              
-  tar -xzf ${FILE}
-fi
-if [ -f ${INSTALLED} ] ; then
-  echo ${INSTALLED} already exists! Skipping build.
-else
-  cd ${GCC_BUILD}/${TDIR}
-  ./configure --prefix=$GCC_DIR --with-gmp-prefix=$GCC_DIR --with-isl-prefix=$GCC_DIR --with-gcc-arch=$CPU && make -j ${MAKE_JNUM} && make install
-  if [ "x$?" != "x0" ] ; then
-    echo FAILURE 1
-    exit
-  fi
-fi
-
-cd ${GCC_BUILD}
-TOOL=gcc
-TDIR=${TOOL}-${GCC_VERSION}
-FILE=${TDIR}.tar.bz2
-INSTALLED=${GCC_DIR}/bin/gcc
-if [ -d ${TDIR} ] ; then
-  echo ${TDIR} already exists! Using existing copy.
-else
-  if [ -f ${FILE} ] ; then
-    echo ${FILE} already exists! Using existing copy.
-  else
-    wget ${FTP_HOST}/releases/gcc-${GCC_VERSION}/${FILE}
-  fi
-  echo Unpacking ${FILE}                                                                                                                                              
-  tar -xjf ${FILE}
-fi
-if [ -f ${INSTALLED} ] ; then
-  echo ${INSTALLED} already exists! Skipping build.
-else
-  cd ${GCC_BUILD}/${TDIR}
-  # see http://gcc.gnu.org/wiki/FAQ#gnu_stubs-32.h
-  # for info about --disable-multilib
-  mkdir build && cd build  && \
-  ../configure \
-  --disable-multilib \
-  --enable-threads=posix \
-  --enable-checking=release \
-  --with-system-zlib \
-  --enable-__cxa_atexit \
-  --enable-languages=c,c++,fortran \
-  --with-tune=$CPU \
-  --enable-bootstrap \
-  --enable-lto \
-  --with-gmp=$GCC_DIR \
-  --with-mpfr=$GCC_DIR \
-  --with-mpc=$GCC_DIR \
-  --with-cloog=$GCC_DIR \
-  --with-isl=$GCC_DIR --disable-isl-version-check \
-  --prefix=$GCC_DIR && \
-  make -j$JNUM && make install
-  if [ "x$?" != "x0" ] ; then
-    echo FAILURE 1
-    exit
-  fi
-fi
 ```
 
 ### Snapshot
@@ -530,9 +297,9 @@ fi
 ## Latest 
 
 ```sh
-#!/bin/bash +x
+#!/bin/bash -x
 
-JNUM=60
+JNUM=12
 
 FTP_HOST=ftp://gcc.gnu.org/pub/gcc
 
@@ -540,8 +307,10 @@ GMP_VERSION=4.3.2
 MPFR_VERSION=2.4.2
 MPC_VERSION=0.8.1
 ISL_VERSION=0.14
+#ISL_VERSION=0.15
 CLOOG_VERSION=0.18.0
-GCC_VERSION=5.3.0
+GCC_VERSION=5.4.0
+#GCC_VERSION=6.2.0
 
 CPU=native
 
@@ -564,40 +333,62 @@ process_lib() {
     FILE=${TDIR}.tar.${3}
     INSTALLED=${GCC_DIR}/$5
     if [ -d ${TDIR} ] ; then
-    echo ${TDIR} already exists! Using existing copy.
+        echo ${TDIR} already exists! Using existing copy.
     else
-    if [ -f ${FILE} ] ; then
-        echo ${FILE} already exists! Using existing copy.
-    else
-        wget ${FTP_HOST}/$4/${FILE}
-    fi
-    echo Unpacking ${FILE}
-    tar -xaf ${FILE}
+        if [ -f ${FILE} ] ; then
+            echo ${FILE} already exists! Using existing copy.
+        else
+            #wget ${FTP_HOST}/$4/${FILE}
+            curl ${FTP_HOST}/$4/${FILE} -o  ${FILE}
+        fi
+        echo Unpacking ${FILE}
+        tar -xaf ${FILE}
     fi
     if [ -f ${INSTALLED} ] ; then
-    echo ${INSTALLED} already exists! Skipping build.
+        echo ${INSTALLED} already exists! Skipping build.
     else
-    cd ${GCC_BUILD}/${TDIR}
-    mkdir build ; cd build
-
-    ../configure --prefix=${GCC_DIR} $6 && make -j ${MAKE_JNUM} && make install
-    if [ "x$?" != "x0" ] ; then
-        echo FAILURE 1
-        exit
-    fi
+        cd ${GCC_BUILD}/${TDIR}
+        if [ -f ./contrib/download_prerequisites ] ; then
+            ./contrib/download_prerequisites
+        fi
+        mkdir build ; cd build
+        
+        ../configure --prefix=${GCC_DIR} $6 && make -j ${MAKE_JNUM} && make install
+        if [ "x$?" != "x0" ] ; then
+            echo FAILURE 1
+            exit
+        fi
     fi
 }
 
-process_lib gmp $GMP_VERSION bz2 infrastructure lib/libgmp.a
-process_lib mpfr $MPFR_VERSION bz2 infrastructure lib/libmpfr.a "--with-gmp=$GCC_DIR"
-process_lib mpc $MPC_VERSION gz infrastructure lib/libmpc.a "--with-gmp=$GCC_DIR"
-process_lib isl $ISL_VERSION bz2 infrastructure lib/libisl.a "--with-gmp-prefix=$GCC_DIR \
---with-gcc-arch=$CPU"
-process_lib cloog $CLOOG_VERSION gz infrastructure lib/libcloog-isl.a "--with-gmp-prefix=$GCC_DIR \
---with-isl-prefix=$GCC_DIR --with-gcc-arch=$CPU"
+#process_lib gmp $GMP_VERSION bz2 infrastructure lib/libgmp.a
+#process_lib mpfr $MPFR_VERSION bz2 infrastructure lib/libmpfr.a "--with-gmp=$GCC_DIR --enable-shared --enable-static"
+#process_lib mpc $MPC_VERSION gz infrastructure lib/libmpc.a "--with-gmp=$GCC_DIR --enable-shared --enable-static"
+#process_lib isl $ISL_VERSION bz2 infrastructure lib/libisl.a "--with-gmp-prefix=$GCC_DIR \
+#--with-gcc-arch=$CPU --enable-shared --enable-static"
+#process_lib cloog $CLOOG_VERSION gz infrastructure lib/libcloog-isl.a "--with-gmp-prefix=$GCC_DIR \
+#--with-isl-prefix=$GCC_DIR --with-gcc-arch=$CPU --enable-shared --enable-static"
 
+#process_lib gcc $GCC_VERSION bz2 releases/gcc-$GCC_VERSION /bin/gcc "
+#  --enable-shared --enable-static \
+#  --enable-threads=posix \
+#  --enable-checking=release \
+#  --with-system-zlib \
+#  --enable-__cxa_atexit \
+#  --enable-languages=c,c++,fortran \
+#  --with-tune=$CPU \
+#  --enable-bootstrap \
+#  --enable-lto \
+#  --with-gmp=$GCC_DIR \
+#  --with-mpfr=$GCC_DIR \
+#  --with-mpc=$GCC_DIR \
+#  --with-cloog=$GCC_DIR \
+#  --with-isl=$GCC_DIR --disable-isl-version-check \
+#  --disable-multilib
+#"
 
 process_lib gcc $GCC_VERSION bz2 releases/gcc-$GCC_VERSION /bin/gcc "
+  --enable-shared --enable-static \
   --enable-threads=posix \
   --enable-checking=release \
   --with-system-zlib \
@@ -606,18 +397,11 @@ process_lib gcc $GCC_VERSION bz2 releases/gcc-$GCC_VERSION /bin/gcc "
   --with-tune=$CPU \
   --enable-bootstrap \
   --enable-lto \
-  --with-gmp=$GCC_DIR \
-  --with-mpfr=$GCC_DIR \
-  --with-mpc=$GCC_DIR \
-  --with-cloog=$GCC_DIR \
-  --with-isl=$GCC_DIR --disable-isl-version-check \
   --disable-multilib
 "
 ```
 
-# Latest
-
-I'm not sure this is correct yet...
+# Repo build
 
 ```sh
 #!/bin/bash -xe
