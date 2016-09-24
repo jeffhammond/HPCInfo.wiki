@@ -140,7 +140,7 @@ From [Cray documentation](http://docs.cray.com/books/S-2179-52/html-S-2179-52/zf
 ## Blue Gene
 
 From [IBM Blue Gene/P compiler documentation](http://publib.boulder.ibm.com/infocenter/compbgpl/v9v111/index.jsp?topic=/com.ibm.bg9111.doc/bgusing/bg_platform_related.htm) and [IBM Blue Gene/Q compiler documentation](http://pic.dhe.ibm.com/infocenter/compbg/v121v141/index.jsp?topic=%2Fcom.ibm.xlcpp121.bg.doc%2Fcompiler_ref%2Fmacros_platform.html) (i.e. reliable):
-<table border="1" cellpadding="5" cellspacing="0">
+<table border="0" cellpadding="5" cellspacing="0">
 <tr><th>Macro</th><th>Meaning</th></tr>
 <tr><td>__bg__</td><td>Indicates that this is a Blue Gene platform.</td></tr>
 <tr><td>__blrts, __blrts__ </td><td>Indicates that the target architecture is Blue Gene/L.</td></tr>
