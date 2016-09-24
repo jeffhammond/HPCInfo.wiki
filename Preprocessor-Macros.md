@@ -166,7 +166,13 @@ PF|``__AVX512PF__``|Prefetch Instructions (PFI)
 DQ|``__AVX512DQ__``|Doubleword and Quadword Instructions (DQ)
 BW|``__AVX512BW__``|Byte and Word Instructions (BW)
 VL|``__AVX512VL__``|Vector Length Extensions (VL)
+IFMA|``__AVX512IFMA__``|Integer Fused Multiply Add (IFMA)
+VBMI|``__AVX512VBMI__``|Vector Byte Manipulation Instructions (VBMI)
+BMI2|``__BMI2__``|Bit Manipulation Instruction Set 2
 
-Wikipedia's article on [AVX-512](https://en.wikipedia.org/wiki/AVX-512) is a useful unofficial source.
+Wikipedia's articles [AVX-512](https://en.wikipedia.org/wiki/AVX-512) and [Bit Manipulation Instruction Sets](https://en.wikipedia.org/wiki/Bit_Manipulation_Instruction_Sets) are useful unofficial sources.
 
-[Cauldron14_AVX-512_Vector_ISA_Kirill_Yukhin_20140711.pdf](https://github.com/m-a-d-n-e-s-s/madness/files/460538/Cauldron14_AVX-512_Vector_ISA_Kirill_Yukhin_20140711.pdf) has useful details.
+LLVM source code (http://llvm.org/viewvc/llvm-project/cfe/trunk/test/Preprocessor/predefined-arch-macros.c?view=diff&r1=262200&r2=262201&pathrev=262201) is the basis for two of the entries in the above table.
+
+[Cauldron14_AVX-512_Vector_ISA_Kirill_Yukhin_20140711.pdf](https://github.com/m-a-d-n-e-s-s/madness/files/460538/Cauldron14_AVX-512_Vector_ISA_Kirill_Yukhin_20140711.pdf) and [Intel® AVX-512 Instructions and Their
+Use in the Implementation of Math Functions](http://arith22.gforge.inria.fr/slides/s1-cornea.pdf) may be of interest.
