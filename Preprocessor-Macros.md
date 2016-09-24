@@ -122,7 +122,7 @@ TODO: Test for POSIX support?
 ## Cray
 
 Manually extracted from Cray compilers (i.e. verified):
-<table border="1" cellpadding="5" cellspacing="0">
+<table border="0" cellpadding="5" cellspacing="0">
 <tr><th>Macro</th><th>Meaning</th></tr>
 <tr><td>__CRAYXT</td><td>Defined on the Cray XT architecture.</td></tr>
 <tr><td>__CRAYXE</td><td>Defined on the Cray XE architecture.</td></tr>
@@ -131,7 +131,7 @@ Manually extracted from Cray compilers (i.e. verified):
 </table>
 
 From [Cray documentation](http://docs.cray.com/books/S-2179-52/html-S-2179-52/zfixeddt715h8f.html) (i.e. reputable):
-<table border="1" cellpadding="5" cellspacing="0">
+<table border="0" cellpadding="5" cellspacing="0">
 <tr><th>Macro</th><th>Meaning</th></tr>
 <tr><td>_CRAY</td><td>Defined as 1 on UNICOS/mp systems.</td></tr>
 <tr><td>_CRAYIEEE</td><td>Defined as 1 if the targeted CPU type uses IEEE floating-point format.</td></tr>
