@@ -133,21 +133,8 @@ Manually extracted from Cray compilers (i.e. verified):
 From [Cray documentation](http://docs.cray.com/books/S-2179-52/html-S-2179-52/zfixeddt715h8f.html) (i.e. reputable):
 <table border="1" cellpadding="5" cellspacing="0">
 <tr><th>Macro</th><th>Meaning</th></tr>
-<tr><td>__sv</td><td>Defined as 1 on all Cray X1 systems.</td></tr>
-<tr><td>__sv2</td><td>Defined as 1 and indicates that the current system is a Cray X1 system.</td></tr>
 <tr><td>_CRAY</td><td>Defined as 1 on UNICOS/mp systems.</td></tr>
 <tr><td>_CRAYIEEE</td><td>Defined as 1 if the targeted CPU type uses IEEE floating-point format.</td></tr>
-<tr><td>_CRAYSV2</td><td>Defined as 1 and indicates that the current system is a Cray SV2 system.</td></tr>
-<tr><td>__crayx1</td><td>Defined as 1 and indicates that the current system is a Cray X1 system.</td></tr>
-<tr><td>cray</td><td>Defined as 1 on UNICOS/mp. This macro is not defined instrict-conformance mode.</td></tr>
-<tr><td>CRAY</td><td>Defined as 1 on UNICOS/mp systems. This macro is not defined in strict-conformance mode.</td></tr>
-</table>
-
-From [PAPI source code](http://lists.eecs.utk.edu/pipermail/perfapi-devel/attachments/20090908/52348040/papi_c_pcl-0001.pl) (i.e. unverified):
-<table border="1" cellpadding="5" cellspacing="0">
-<tr><th>Macro</th><th>Meaning</th></tr>
-<tr><td>__crayxt</td><td>Defined on the Cray XT architecture.</td></tr>
-<tr><td>__crayx2</td><td>Defined on the Cray X2 architecture.</td></tr>
 </table>
 
 ## Blue Gene
@@ -159,10 +146,27 @@ From [IBM Blue Gene/P compiler documentation](http://publib.boulder.ibm.com/info
 <tr><td>__blrts, __blrts__ </td><td>Indicates that the target architecture is Blue Gene/L.</td></tr>
 <tr><td>__bgp__</td><td>Indicates that the architecture is Blue Gene/P.</td></tr>
 <tr><td>__bgq__</td><td>Indicates that the architecture is Blue Gene/Q .</td></tr>
-<tr><td>__THW_BLUEGENE, __THW_BLUEGENE__</td><td>Indicates that this is a Blue Gene platform.</td></tr>
 <tr><td>__TOS_BLRTS__</td><td> Indicates that the target architecture is Blue Gene/L.</td></tr>
 <tr><td>__TOS_BGP__</td><td> Indicates that the target architecture is Blue Gene/P.</td></tr>
 <tr><td>__TOS_BGQ__</td><td> Indicates that the target architecture is Blue Gene/Q.</td></tr>
 <tr><td>__VECTOR4DOUBLE__</td><td>Indicates the support of vector data types on Blue Gene/Q.</td></tr>
 </table>
 The ``__bg__``, ``__bgp__``, and ``__bgq__`` have been verified on both Blue Gene/P and Blue Gene/Q systems and are the recommended one in this authors opinion.
+
+# Processor Features
+
+## AVX-512
+
+Suffix|Macro|Description
+---|---|---
+F|``__AVX512F__``|Foundation
+CD|``__AVX512CD__``|Conflict Detection Instructions (CDI)
+ER|``__AVX512ER__``|Exponential and Reciprocal Instructions (ERI) 
+PF|``__AVX512PF__``|Prefetch Instructions (PFI)
+DQ|``__AVX512DQ__``|Doubleword and Quadword Instructions (DQ)
+BW|``__AVX512BW__``|Byte and Word Instructions (BW)
+VL|``__AVX512VL__``|Vector Length Extensions (VL)
+
+Wikipedia's article on [AVX-512](https://en.wikipedia.org/wiki/AVX-512) is a useful unofficial source.
+
+[Cauldron14_AVX-512_Vector_ISA_Kirill_Yukhin_20140711.pdf](https://github.com/m-a-d-n-e-s-s/madness/files/460538/Cauldron14_AVX-512_Vector_ISA_Kirill_Yukhin_20140711.pdf) has useful details.
