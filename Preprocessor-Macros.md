@@ -22,6 +22,11 @@ C11|``__STDC_VERSION__ = 201112L ``| ISO/IEC 9899:2011
 C++|``__cplusplus``|
 C++98|``__cplusplus = 199711L``|ISO/IEC 14882:1998
 C++11|``__cplusplus = 201103L``|ISO/IEC 14882:2011
+
+# Language Extensions for Parallelism
+
+Language|Macro|Details
+---|---|---
 UPC|``__UPC__``|UPC Identification
 UPC|``__UPC_DYNAMIC_THREADS__``|The integer constant 1 in the dynamic THREADS translation environment.
 UPC|``__UPC_STATIC_THREADS__``|The integer constant 1 in the static THREADS translation environment.</td>
@@ -30,6 +35,8 @@ OpenMP|``_OPENMP = 200505``|OpenMP 2.5
 OpenMP|``_OPENMP = 200805``|OpenMP 3.0
 OpenMP|``_OPENMP = 201107``|OpenMP 3.1
 OpenMP|``_OPENMP = 201307``|OpenMP 4.0
+OpenMP|``_OPENMP = 201511``|OpenMP 4.5
+Cilk|`__cilk = 200`|Cilk++
 
 # Compilers
 
@@ -58,6 +65,7 @@ Macro|Purpose
 ---|---
 ``__INTEL_COMPILER ``|Identification
 ``__INTEL_COMPILER ``|Version (Format: VRP, where V = Version, R = Revision, P = Patch)
+``__INTEL_OFFLOAD ``|True if Intel compiler supports offload (on by default)
 
 ## Cray
 
@@ -122,35 +130,37 @@ TODO: Test for POSIX support?
 ## Cray
 
 Manually extracted from Cray compilers (i.e. verified):
-<table border="0" cellpadding="5" cellspacing="0">
-<tr><th>Macro</th><th>Meaning</th></tr>
-<tr><td>__CRAYXT</td><td>Defined on the Cray XT architecture.</td></tr>
-<tr><td>__CRAYXE</td><td>Defined on the Cray XE architecture.</td></tr>
-<tr><td>__CRAYXC</td><td>Defined on the Cray XC architecture.</td></tr>
-<tr><td>__CRAYXT_COMPUTE_LINUX_TARGET</td><td>Defined when Cray is using Linux, as opposed to Catamount.</td></tr>
-</table>
+
+Macro|Meaning
+---|---
+`__CRAYXT`|Defined on the Cray XT architecture.
+`__CRAYXE`|Defined on the Cray XE architecture.
+`__CRAYXC`|Defined on the Cray XC architecture.
+`__CRAYXT_COMPUTE_LINUX_TARGET`|Defined when Cray is using Linux, as opposed to Catamount.
+
 
 From [Cray documentation](http://docs.cray.com/books/S-2179-52/html-S-2179-52/zfixeddt715h8f.html) (i.e. reputable):
-<table border="0" cellpadding="5" cellspacing="0">
-<tr><th>Macro</th><th>Meaning</th></tr>
-<tr><td>_CRAY</td><td>Defined as 1 on UNICOS/mp systems.</td></tr>
-<tr><td>_CRAYIEEE</td><td>Defined as 1 if the targeted CPU type uses IEEE floating-point format.</td></tr>
-</table>
+
+Macro|Meaning
+---|---
+`__CRAY`|Defined as 1 on UNICOS/mp systems.
+`_CRAYIEEE`|Defined as 1 if the targeted CPU type uses IEEE floating-point format.
 
 ## Blue Gene
 
 From [IBM Blue Gene/P compiler documentation](http://publib.boulder.ibm.com/infocenter/compbgpl/v9v111/index.jsp?topic=/com.ibm.bg9111.doc/bgusing/bg_platform_related.htm) and [IBM Blue Gene/Q compiler documentation](http://pic.dhe.ibm.com/infocenter/compbg/v121v141/index.jsp?topic=%2Fcom.ibm.xlcpp121.bg.doc%2Fcompiler_ref%2Fmacros_platform.html) (i.e. reliable):
-<table border="0" cellpadding="5" cellspacing="0">
-<tr><th>Macro</th><th>Meaning</th></tr>
-<tr><td>__bg__</td><td>Indicates that this is a Blue Gene platform.</td></tr>
-<tr><td>__blrts, __blrts__ </td><td>Indicates that the target architecture is Blue Gene/L.</td></tr>
-<tr><td>__bgp__</td><td>Indicates that the architecture is Blue Gene/P.</td></tr>
-<tr><td>__bgq__</td><td>Indicates that the architecture is Blue Gene/Q .</td></tr>
-<tr><td>__TOS_BLRTS__</td><td> Indicates that the target architecture is Blue Gene/L.</td></tr>
-<tr><td>__TOS_BGP__</td><td> Indicates that the target architecture is Blue Gene/P.</td></tr>
-<tr><td>__TOS_BGQ__</td><td> Indicates that the target architecture is Blue Gene/Q.</td></tr>
-<tr><td>__VECTOR4DOUBLE__</td><td>Indicates the support of vector data types on Blue Gene/Q.</td></tr>
-</table>
+
+Macro|Meaning
+---|---
+`__bg__`|Indicates that this is a Blue Gene platform.
+`__blrts`, `__blrts__`|Indicates that the target architecture is Blue Gene/L.
+`__bgp__`|Indicates that the architecture is Blue Gene/P.
+`__bgq__`|Indicates that the architecture is Blue Gene/Q.
+`__TOS_BLRTS__`|Indicates that the target architecture is Blue Gene/L.
+`__TOS_BGP__`|Indicates that the target architecture is Blue Gene/P.
+`__TOS_BGQ__`|Indicates that the target architecture is Blue Gene/Q.
+`__VECTOR4DOUBLE__`|Indicates the support of vector data types on Blue Gene/Q.
+
 The ``__bg__``, ``__bgp__``, and ``__bgq__`` have been verified on both Blue Gene/P and Blue Gene/Q systems and are the recommended one in this authors opinion.
 
 # Processor Features
