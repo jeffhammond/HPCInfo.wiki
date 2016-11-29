@@ -18,9 +18,10 @@ export GCC_DIR=/opt/gcc/gcc-$GCC_VERSION
 export CPU=native
 ```
 
-* Other
-** If you want to use these instructions to build on another system, your best bet is to set <tt>CPU=generic</tt> or <tt>CPU=native</tt> unless you are sure you know what your CPU architecture is.
-** Building in <tt>/tmp</tt> will be very fast because Linux implements this as a ramdisk but you will need a lot of space.  I found that 4 GB was not enough to build GCC on Eureka.
+## Other
+
+* If you want to use these instructions to build on another system, your best bet is to set `CPU=generic~ or `CPU=native` unless you are sure you know what your CPU architecture is.
+* Building in `/tmp` will be very fast when Linux implements this as a ramdisk (i.e. tmpfs) but you will need a lot of space.  I found that 4 GB was not enough to build GCC.
 
 ## Dependencies
 
