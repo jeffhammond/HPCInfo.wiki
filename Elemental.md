@@ -49,6 +49,20 @@ rm -rf * ; cmake .. -DCMAKE_C_COMPILER=/opt/mpich/dev/intel/default/bin/mpicc \
 ```
 Note that the Intel build of MPI must be first (from the left) in ```PATH``` otherwise CMake is stupid and refuses to abide by the wrappers (assuming they are prepended with the absolute path), hence detects the wrong libraries.
 
+### Recent
+
+```
+rm -rf * ; cmake .. \
+-DCMAKE_C_COMPILER=/opt/mpich/dev/clang/default/bin/mpicc \
+-DCMAKE_CXX_COMPILER=/opt/mpich/dev/clang/default/bin/mpicxx \
+-DCMAKE_C_FLAGS="-g -Wall -std=c11" \
+-DCMAKE_CXX_FLAGS="-g -Wall -std=c++11" \
+-DMATH_LIBS="-framework Accelerate" \
+-DCMAKE_BUILD_TYPE=Release \
+-DEL_DISABLE_PARMETIS=ON \
+-DCMAKE_INSTALL_PREFIX=/tmp
+```
+
 ## Blue Gene/Q
 
 This is how I did a site installation at ALCF:
