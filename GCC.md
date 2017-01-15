@@ -1,1 +1,1 @@
-see https://github.com/jeffhammond/HPCInfo/blob/master/gcc/README.md instead
+see https://github.com/jeffhammond/HPCInfo/tree/master/buildscripts instead
