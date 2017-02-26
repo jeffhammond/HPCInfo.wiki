@@ -15,6 +15,19 @@ gdb EXECUTABLE \
 
 TODO
 
+# GDB non-interactive
+
+```sh
+gdb \
+-ex "set width 1000" \
+-ex "thread apply all bt" \
+-ex run \
+-ex bt \
+-ex "set confirm off" \
+-ex quit \
+--args ./build/pennant test/leblancbig/leblancbig.pnt
+```
+
 # LLDB
 
 I've found that lldb works a lot better on Mac, which is not too surprising, since that is what Apple ships.  I recall that I need to compile with "-Wl,-pie" to get the best debugging experience.
