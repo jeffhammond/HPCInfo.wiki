@@ -1,68 +1,69 @@
-= Overview =
+# Overview
 
 * http://en.wikipedia.org/wiki/Malloc#Implementations
-* [http://gameangst.com/?p=496 The Hole That dlmalloc Can’t Fill]
+* [The Hole That dlmalloc Can’t Fill](http://gameangst.com/?p=496)
 
-= Implementations =
+# Implementations
 
-== Doug Lea's Malloc (dlmalloc) ==
+## Doug Lea's Malloc (dlmalloc)
 
 * http://gee.cs.oswego.edu/dl/html/malloc.html
 
-== Wolfram Gloger's Malloc (ptmalloc) ==
+## Wolfram Gloger's Malloc (ptmalloc)
 
-*http://www.malloc.de/en/
+* http://www.malloc.de/en/
 
-== Jason Evan's Malloc (jemalloc) ==
+## Jason Evan's Malloc (jemalloc)
 
 * http://www.canonware.com/jemalloc/
-* https://github.com/jemalloc/jemalloc (new)
+* https://github.com/jemalloc/jemalloc
 
-=== Building jemalloc on Blue Gene/Q ===
+### Building jemalloc on Blue Gene/Q
 
 I think this works now.
-<pre>
+```
 cd $HOME/MALLOC
 git clone git://canonware.com/jemalloc.git
 cd jemalloc
 ./autogen.sh
-./configure --host=powerpc64-bgq-linux --prefix=$HOME/MALLOC/jemalloc-install --disable-valgrind CC=powerpc64-bgq-linux-gcc
+./configure CC=powerpc64-bgq-linux-gcc \
+            --host=powerpc64-bgq-linux \
+            --prefix=$HOME/MALLOC/jemalloc-install \
+            --disable-valgrind
 make CC="powerpc64-bgq-linux-gcc -Wl,-shared -shared" -j16
 make CC="powerpc64-bgq-linux-gcc -Wl,-shared -shared" check
 make install
-</pre>
+```
 
-If you do not want to override <tt>CC</tt>, the edit you need to make is in line 11 of <tt>Makefile</tt>:
-<pre>
+If you do not want to override `CC`, the edit you need to make is in line 11 of `Makefile`:
+```
 CC := powerpc64-bgq-linux-gcc -Wl,-shared -shared
-</pre>
+```
 
-== Google's Malloc (tcmalloc) ==
+## Google's Malloc (tcmalloc)
 
 * Docs: http://goog-perftools.sourceforge.net/doc/tcmalloc.html
 * Source: https://code.google.com/p/gperftools/
 
-=== Building tcmalloc on Blue Gene/Q ===
-
-== Hoard Malloc ==
+## Hoard Malloc
 
 * Home: http://www.hoard.org/
 * Source: https://github.com/emeryberger/Hoard
 
-== Concur Malloc ==
+## Concur Malloc
 
 * http://sourceforge.net/projects/concur/
 
-== Niall Douglas' Malloc (nedmalloc) ==
+## Niall Douglas' Malloc (nedmalloc)
 
 * http://www.nedprod.com/programs/portable/nedmalloc/
 * http://sourceforge.net/projects/nedmalloc/
 
-== SFMalloc ==
+## SFMalloc
 
 * Home: http://aces.snu.ac.kr/Center_for_Manycore_Programming/SFMalloc.html
 * Source (unofficial): https://github.com/jeffhammond/sfmalloc is my personal fork
 
-== DMalloc ==
+## DMalloc
 
 * Home: http://dmalloc.com/
