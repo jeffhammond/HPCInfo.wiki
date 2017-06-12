@@ -5,27 +5,31 @@
 
 # Building
 
-## Cray XC30
-
-[Edison](http://www.nersc.gov/users/computational-systems/edison/) is the [[Cray]] XC30 at NERSC.
-
-Make this change in `CMakeLists.txt`:
-```
-cmake_minimum_required(VERSION 2.8.11)
-#cmake_minimum_required(VERSION 2.8.12)
-```
-
-Then do this:
-```
-module unload darshan # Darshan ruins everything
-#module load cmake/2.8.12.2 # see above
-export CRAY_LINK_TYPE=static
-rm -rf * ; cmake .. -DBUILD_SHARED_LIBS=OFF \
--DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/Edison-intel-mpich-mkl.cmake \
--DCMAKE_INSTALL_PREFIX=$HOME/ELEMENTAL/git/install-intel && make -j16
-```
-
 ## Mac Laptop
+
+
+### Latest
+```
+rm -rf * ; \
+cmake .. -DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/Mac-MPI-Accelerate.cmake \
+         -DEL_DISABLE_PARMETIS=ON -DEL_DISABLE_QUAD=TRUE
+```
+
+### Newer
+
+```
+rm -rf * ; cmake .. \
+-DCMAKE_C_COMPILER=/opt/mpich/dev/clang/default/bin/mpicc \
+-DCMAKE_CXX_COMPILER=/opt/mpich/dev/clang/default/bin/mpicxx \
+-DCMAKE_C_FLAGS="-g -Wall -std=c11" \
+-DCMAKE_CXX_FLAGS="-g -Wall -std=c++11" \
+-DMATH_LIBS="-framework Accelerate" \
+-DCMAKE_BUILD_TYPE=Release \
+-DEL_DISABLE_PARMETIS=ON \
+-DCMAKE_INSTALL_PREFIX=/tmp
+```
+
+### Older
 
 Default toolchain:
 ```
@@ -49,21 +53,31 @@ rm -rf * ; cmake .. -DCMAKE_C_COMPILER=/opt/mpich/dev/intel/default/bin/mpicc \
 ```
 Note that the Intel build of MPI must be first (from the left) in ```PATH``` otherwise CMake is stupid and refuses to abide by the wrappers (assuming they are prepended with the absolute path), hence detects the wrong libraries.
 
-### Recent
+## Cray XC30
 
+**Warning: I have not done anything with Elemental on NERSC machines in a long time, so do not assume the following works.**
+
+[Edison](http://www.nersc.gov/users/computational-systems/edison/) is the [[Cray]] XC30 at NERSC.
+
+Make this change in `CMakeLists.txt`:
 ```
-rm -rf * ; cmake .. \
--DCMAKE_C_COMPILER=/opt/mpich/dev/clang/default/bin/mpicc \
--DCMAKE_CXX_COMPILER=/opt/mpich/dev/clang/default/bin/mpicxx \
--DCMAKE_C_FLAGS="-g -Wall -std=c11" \
--DCMAKE_CXX_FLAGS="-g -Wall -std=c++11" \
--DMATH_LIBS="-framework Accelerate" \
--DCMAKE_BUILD_TYPE=Release \
--DEL_DISABLE_PARMETIS=ON \
--DCMAKE_INSTALL_PREFIX=/tmp
+cmake_minimum_required(VERSION 2.8.11)
+#cmake_minimum_required(VERSION 2.8.12)
+```
+
+Then do this:
+```
+module unload darshan # Darshan ruins everything
+#module load cmake/2.8.12.2 # see above
+export CRAY_LINK_TYPE=static
+rm -rf * ; cmake .. -DBUILD_SHARED_LIBS=OFF \
+-DCMAKE_TOOLCHAIN_FILE=../cmake/toolchains/Edison-intel-mpich-mkl.cmake \
+-DCMAKE_INSTALL_PREFIX=$HOME/ELEMENTAL/git/install-intel && make -j16
 ```
 
 ## Blue Gene/Q
+
+**Warning: I have not done anything with Elemental on ALCF machines in YEARS, so do not assume the following works.**
 
 This is how I did a site installation at ALCF:
 
