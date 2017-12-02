@@ -22,6 +22,8 @@ C11|``__STDC_VERSION__ = 201112L ``| ISO/IEC 9899:2011
 C++|``__cplusplus``|
 C++98|``__cplusplus = 199711L``|ISO/IEC 14882:1998
 C++11|``__cplusplus = 201103L``|ISO/IEC 14882:2011
+C++14|``__cplusplus = 201402L``|ISO/IEC 14882:2014
+C++17|``__cplusplus = 201703L``|ISO/IEC 14882:2017
 
 # Language Extensions for Parallelism
 
@@ -110,6 +112,17 @@ Macro|Purpose
 ``OMPI_MAJOR_VERSION ``|OpenMPI Version
 ``OMPI_MINOR_VERSION ``|OpenMPI Revision
 ``OMPI_RELEASE_VERSION ``|OpenMPI Patch Level
+
+## CUDA
+
+Macro|Purpose
+---|---
+``__CUDACC__``|Identification
+``__CUDACC_VER__``|Toolkit Version - added in CUDA 7.5, removed in CUDA 8.0 (Format: XXYYZZ, where XX = Major Version Number, YY = Minor Version Number, ZZ = Build Number)
+``__CUDACC_VER_MAJOR__``|Toolkit Major Version - added in CUDA 7.5
+``__CUDACC_VER_MINOR__``|Toolkit Minor Version - added in CUDA 7.5
+``__CUDACC_VER_BUILD__``|Toolkit Build Version - added in CUDA 7.5
+``CUDA_VERSION``|API Version - defined in `<cuda.h>` (Format: XXYY, where XX = Major Version Number, YY = Minor Version Number)
 
 # Operating Systems
 
