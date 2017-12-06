@@ -1,1 +1,0 @@
-Moved to https://github.com/jeffhammond/HPCInfo/blob/master/mpi/MVAPICH2-and-processor-affinity.mediawiki

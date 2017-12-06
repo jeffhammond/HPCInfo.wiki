@@ -1,1 +1,0 @@
-Moved to https://github.com/jeffhammond/HPCInfo/blob/master/docs/Dalton-2.0.md
