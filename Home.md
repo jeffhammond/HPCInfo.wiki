@@ -1,1 +1,1 @@
-Please see https://github.com/jeffhammond/HPCInfo/blob/master/docs/README.md.  I am moving everything from the Wiki to ~/docs to make it easier for people to contribute (via pull requests).
+Please see [~/docs](https://github.com/jeffhammond/HPCInfo/tree/master/docs).  I am moving everything there to make it easier for people to contribute (via pull requests).
