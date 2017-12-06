@@ -1,1 +1,1 @@
-Moved to https://github.com/jeffhammond/HPCInfo/blob/master/docs/Preprocessor-Macros.md to enable pull requests (which don't work w.r.t. the Wiki).
+Moved to https://github.com/jeffhammond/HPCInfo/blob/master/docs/Preprocessor-Macros.md
